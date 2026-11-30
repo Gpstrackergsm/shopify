@@ -10,6 +10,10 @@
 {% assign v5 = p5.variants.first %}
 {% assign p6 = all_products['quieting-the-storm-within-an-illustrated-introduction-to-your-parts-through-internal-family-systems-and-beyond'] %}
 {% assign v6 = p6.variants.first %}
+{% assign p7 = all_products['the-body-keeps-the-score-brain-mind-and-body-in-the-healing-of-trauma'] %}
+{% assign v7 = p7.variants.first %}
+{% assign p8 = all_products['anchored-how-to-befriend-your-nervous-system-using-polyvagal-theory'] %}
+{% assign v8 = p8.variants.first %}
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -143,7 +147,7 @@
   .ltb-label { display:block;text-align:center;font-size:0.73rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--c-teal);margin-bottom:14px; }
   .ltb-title { text-align:center;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;letter-spacing:-1.5px;margin-bottom:60px;color:var(--c-text); }
 
-  .ltb-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1100px;margin:0 auto; }
+  .ltb-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:24px;max-width:1200px;margin:0 auto; }
 
   .ltb-card {
     background:var(--c-glass);border:1px solid var(--c-border);border-radius:var(--c-radius);
@@ -181,17 +185,18 @@
   .ltb-final p { font-size:1.1rem;color:var(--c-dim);margin-bottom:44px;line-height:1.75; }
 
   /* STICKY */
-  .ltb-sticky { position:fixed;bottom:0;left:0;right:0;z-index:999;padding:16px 32px;background:rgba(8,11,16,0.92);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-top:1px solid var(--c-border);display:flex;align-items:center;justify-content:center;gap:32px;transform:translateY(100%);transition:transform 0.4s cubic-bezier(0.4,0,0.2,1);box-shadow:0 -20px 60px rgba(0,0,0,0.6); }
+  .ltb-sticky { position:fixed;bottom:0;left:0;right:0;z-index:999;padding:14px 28px;background:rgba(8,11,16,0.96);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-top:1px solid rgba(20,184,166,0.38);display:flex;align-items:center;justify-content:center;gap:24px;transform:translateY(100%);transition:transform 0.4s cubic-bezier(0.4,0,0.2,1);box-shadow:0 -12px 40px rgba(0,0,0,0.6);font-family:'Outfit',sans-serif; }
   .ltb-sticky.show { transform:translateY(0); }
-  .ltb-sticky-text { font-size:1rem;font-weight:700;color:var(--c-text); }
-  .ltb-sticky-text span { color:var(--c-teal); }
+  .ltb-sticky-text { font-size:1rem;font-weight:700;color:#f8fafc; }
+  .ltb-sticky-text span { color:#2dd4bf;font-weight:800; }
+  .ltb-sticky .ltb-btn-primary { background:linear-gradient(135deg,#14b8a6,#0d9488);color:#ffffff;box-shadow:0 4px 16px rgba(0,0,0,0.45); }
 
   /* FADE */
   .ltb-fade { opacity:0;transform:translateY(32px);transition:opacity 0.75s ease,transform 0.75s ease; }
   .ltb-fade.in { opacity:1;transform:translateY(0); }
   .ltb-fade:nth-child(2){transition-delay:0.1s}.ltb-fade:nth-child(3){transition-delay:0.2s}
   .ltb-fade:nth-child(4){transition-delay:0.3s}.ltb-fade:nth-child(5){transition-delay:0.4s}
-  .ltb-fade:nth-child(6){transition-delay:0.5s}
+  .ltb-fade:nth-child(6){transition-delay:0.5s}.ltb-fade:nth-child(7){transition-delay:0.55s}.ltb-fade:nth-child(8){transition-delay:0.65s}
 
   @media(max-width:900px){ .ltb-grid{grid-template-columns:repeat(2,1fr);} .ltb-feat-grid{grid-template-columns:1fr;} .ltb-pillars{gap:16px;} }
   @media(max-width:600px){ .ltb-grid{grid-template-columns:repeat(2,1fr);gap:14px;} .ltb-card{padding:18px 12px;} .ltb-hero h1{letter-spacing:-1.5px;} .ltb-sticky{flex-direction:column;gap:10px;padding:14px 20px;} .ltb-price-main{font-size:4rem;} }
@@ -212,7 +217,7 @@
       </div>
 
       <h1>
-        6 Powerful Books.<br/>
+        8 Powerful Books.<br/>
         <span class="ltb-teal-text">Mind. Emotion.</span><br/>
         <span class="ltb-amber-text">Healing.</span>
       </h1>
@@ -224,13 +229,13 @@
       <div class="ltb-price-row">
         <div class="ltb-price-main"><sup>$</sup>29</div>
         <div class="ltb-price-meta">
-          <span class="ltb-price-was">$179.94 Value</span>
-          <span class="ltb-save-pill">&#10022; Save 83%</span>
+          <span class="ltb-price-was">$240.00 Value</span>
+          <span class="ltb-save-pill">&#10022; Save 88%</span>
         </div>
       </div>
 
       <button class="ltb-btn ltb-btn-primary" id="ltb-hero-cta" onclick="ltbCheckout()">
-        Get All 6 Books for $29
+        Get All 8 Books for $29
       </button>
 
       <div class="ltb-trust">
@@ -268,7 +273,7 @@
   <!-- BOOKS GRID -->
   <section class="ltb-books">
     <span class="ltb-label">What You Get</span>
-    <h2 class="ltb-title">6 Books. One Complete Journey.</h2>
+    <h2 class="ltb-title">8 Books. One Complete Journey.</h2>
 
     <div class="ltb-grid">
 
@@ -326,6 +331,24 @@
         <p class="ltb-card-title">{{ p6.title | default: 'Quieting the Storm Within' }}</p>
       </div>
 
+      <div class="ltb-card ltb-fade">
+        <div class="ltb-card-num">7</div>
+        <div class="ltb-cover-wrap">
+          {% if p7.images.first %}<img class="ltb-cover" src="{{ p7.images.first | img_url: '400x' }}" alt="{{ p7.title }}" loading="lazy" />
+          {% else %}<div class="ltb-cover" style="background:var(--c-bg3);border-radius:6px;"></div>{% endif %}
+        </div>
+        <p class="ltb-card-title">{{ p7.title | default: 'The Body Keeps the Score' }}</p>
+      </div>
+
+      <div class="ltb-card ltb-fade">
+        <div class="ltb-card-num">8</div>
+        <div class="ltb-cover-wrap">
+          {% if p8.images.first %}<img class="ltb-cover" src="{{ p8.images.first | img_url: '400x' }}" alt="{{ p8.title }}" loading="lazy" />
+          {% else %}<div class="ltb-cover" style="background:var(--c-bg3);border-radius:6px;"></div>{% endif %}
+        </div>
+        <p class="ltb-card-title">{{ p8.title | default: 'Anchored: Polyvagal Theory' }}</p>
+      </div>
+
     </div>
   </section>
 
@@ -358,7 +381,7 @@
     <div class="ltb-final-inner">
       <h2>Your Reading Journey<br/>Starts Now</h2>
       <p>6 of our most recently added psychology and healing books — curated into one complete bundle. Get instant access for just $29.</p>
-      <button class="ltb-btn ltb-btn-primary" onclick="ltbCheckout()">Get All 6 Books &mdash; $29</button>
+      <button class="ltb-btn ltb-btn-primary" onclick="ltbCheckout()">Get All 8 Books &mdash; $29</button>
       <div class="ltb-trust" style="margin-top:24px;">
         <div class="ltb-trust-item"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Instant Access</div>
         <div class="ltb-trust-item"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>$179 Value for $29</div>
@@ -366,13 +389,12 @@
       </div>
     </div>
   </section>
+  <!-- STICKY BAR -->
+  <div class="ltb-sticky" id="ltb-sticky">
+    <span class="ltb-sticky-text">The Inner World Bundle (8 Books) &mdash; <span>$29</span></span>
+    <button class="ltb-btn ltb-btn-primary ltb-btn-sm" onclick="ltbCheckout()">🛒 Get All 8 Books</button>
+  </div>
 
-</div>
-
-<!-- STICKY BAR -->
-<div class="ltb-sticky" id="ltb-sticky">
-  <span class="ltb-sticky-text">The Inner World Bundle &mdash; <span>$29.00</span></span>
-  <button class="ltb-btn ltb-btn-primary ltb-btn-sm" onclick="ltbCheckout()">Buy Now</button>
 </div>
 
 <script>
@@ -391,7 +413,7 @@
   function ltbCheckout() {
     const variants = [
       '{{ v1.id }}','{{ v2.id }}','{{ v3.id }}',
-      '{{ v4.id }}','{{ v5.id }}','{{ v6.id }}'
+      '{{ v4.id }}','{{ v5.id }}','{{ v6.id }}','{{ v7.id }}','{{ v8.id }}'
     ];
     if (variants.some(v => !v || v === '')) { alert('Bundle error. Please try again.'); return; }
     document.querySelectorAll('.ltb-btn-primary').forEach(b => { b.textContent = 'Processing\u2026'; b.disabled = true; });

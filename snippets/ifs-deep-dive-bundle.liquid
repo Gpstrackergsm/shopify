@@ -10,6 +10,10 @@
 {% assign v5 = p5.variants.first %}
 {% assign p6 = all_products['the-body-keeps-the-score-brain-mind-and-body-in-the-healing-of-trauma'] %}
 {% assign v6 = p6.variants.first %}
+{% assign p7 = all_products['somatic-internal-family-systems-therapy-awareness-breath-resonance-movement-and-touch-in-practice-endorsed-by-top-experts-in-therapeutic-healing-modalities'] %}
+{% assign v7 = p7.variants.first %}
+{% assign p8 = all_products['the-self-led-internal-family-systems-workbook-learn-ifs-skills-to-understand-and-love-all-your-parts'] %}
+{% assign v8 = p8.variants.first %}
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -146,7 +150,7 @@
   .ifs-label { display:block;text-align:center;font-size:0.73rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--c-purple);margin-bottom:14px; }
   .ifs-title { text-align:center;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;letter-spacing:-1.5px;margin-bottom:60px;color:var(--c-text); }
 
-  .ifs-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1100px;margin:0 auto; }
+  .ifs-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:24px;max-width:1200px;margin:0 auto; }
 
   .ifs-card {
     background:var(--c-glass);border:1px solid var(--c-border);border-radius:var(--c-radius);
@@ -184,17 +188,18 @@
   .ifs-final p { font-size:1.1rem;color:var(--c-dim);margin-bottom:44px;line-height:1.75; }
 
   /* ── STICKY ── */
-  .ifs-sticky { position:fixed;bottom:0;left:0;right:0;z-index:999;padding:16px 32px;background:rgba(8,9,15,0.9);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-top:1px solid var(--c-border);display:flex;align-items:center;justify-content:center;gap:32px;transform:translateY(100%);transition:transform 0.4s cubic-bezier(0.4,0,0.2,1);box-shadow:0 -20px 60px rgba(0,0,0,0.6); }
+  .ifs-sticky { position:fixed;bottom:0;left:0;right:0;z-index:999;padding:14px 28px;background:rgba(13,11,24,0.96);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-top:1px solid rgba(168,85,247,0.38);display:flex;align-items:center;justify-content:center;gap:24px;transform:translateY(100%);transition:transform 0.4s cubic-bezier(0.4,0,0.2,1);box-shadow:0 -12px 40px rgba(0,0,0,0.6);font-family:'Outfit',sans-serif; }
   .ifs-sticky.show { transform:translateY(0); }
-  .ifs-sticky-text { font-size:1rem;font-weight:700;color:var(--c-text); }
-  .ifs-sticky-text span { color:var(--c-purple); }
+  .ifs-sticky-text { font-size:1rem;font-weight:700;color:#f8fafc; }
+  .ifs-sticky-text span { color:#c084fc;font-weight:800; }
+  .ifs-sticky .ifs-btn-primary { background:linear-gradient(135deg,#a855f7,#7c3aed);color:#ffffff;box-shadow:0 4px 16px rgba(0,0,0,0.45); }
 
   /* ── FADE ── */
   .ifs-fade { opacity:0;transform:translateY(32px);transition:opacity 0.75s ease,transform 0.75s ease; }
   .ifs-fade.in { opacity:1;transform:translateY(0); }
   .ifs-fade:nth-child(2){transition-delay:0.1s}.ifs-fade:nth-child(3){transition-delay:0.2s}
   .ifs-fade:nth-child(4){transition-delay:0.3s}.ifs-fade:nth-child(5){transition-delay:0.4s}
-  .ifs-fade:nth-child(6){transition-delay:0.5s}
+  .ifs-fade:nth-child(6){transition-delay:0.5s}.ifs-fade:nth-child(7){transition-delay:0.55s}.ifs-fade:nth-child(8){transition-delay:0.65s}
 
   @media(max-width:900px){ .ifs-grid{grid-template-columns:repeat(2,1fr);} .ifs-feat-grid{grid-template-columns:1fr;} .ifs-parts-row{gap:16px;} }
   @media(max-width:600px){ .ifs-grid{grid-template-columns:repeat(2,1fr);gap:14px;} .ifs-card{padding:18px 12px;} .ifs-hero h1{letter-spacing:-1.5px;} .ifs-sticky{flex-direction:column;gap:10px;padding:14px 20px;} .ifs-price-main{font-size:4rem;} }
@@ -222,19 +227,19 @@
       </h1>
 
       <p class="ifs-sub">
-        6 transformative books on Internal Family Systems therapy — from foundational guides to advanced trauma healing — all in one powerful bundle.
+        8 transformative books on Internal Family Systems therapy — from foundational guides to advanced trauma healing — all in one powerful bundle.
       </p>
 
       <div class="ifs-price-row">
         <div class="ifs-price-main"><sup>$</sup>29</div>
         <div class="ifs-price-meta">
-          <span class="ifs-price-was">$179.94 Value</span>
-          <span class="ifs-save-pill">✦ Save 83%</span>
+          <span class="ifs-price-was">$240.00 Value</span>
+          <span class="ifs-save-pill">✦ Save 88%</span>
         </div>
       </div>
 
       <button class="ifs-btn ifs-btn-primary" id="ifs-hero-cta" onclick="ifsCheckout()">
-        🛒 Get All 6 Books for $29
+        🛒 Get All 8 Books for $29
       </button>
 
       <div class="ifs-trust">
@@ -271,7 +276,7 @@
   <!-- BOOKS GRID -->
   <section class="ifs-books">
     <span class="ifs-label">What You Get</span>
-    <h2 class="ifs-title">6 Books. One Complete IFS Journey.</h2>
+    <h2 class="ifs-title">8 Books. One Complete IFS Journey.</h2>
 
     <div class="ifs-grid">
 
@@ -329,6 +334,24 @@
         <p class="ifs-card-title">{{ p6.title | default: 'The Body Keeps the Score' }}</p>
       </div>
 
+      <div class="ifs-card ifs-fade">
+        <div class="ifs-card-num">7</div>
+        <div class="ifs-cover-wrap">
+          {% if p7.images.first %}<img class="ifs-cover" src="{{ p7.images.first | img_url: '400x' }}" alt="{{ p7.title }}" loading="lazy" />
+          {% else %}<div class="ifs-cover" style="background:var(--c-bg3);border-radius:6px;"></div>{% endif %}
+        </div>
+        <p class="ifs-card-title">{{ p7.title | default: 'Somatic Internal Family Systems Therapy' }}</p>
+      </div>
+
+      <div class="ifs-card ifs-fade">
+        <div class="ifs-card-num">8</div>
+        <div class="ifs-cover-wrap">
+          {% if p8.images.first %}<img class="ifs-cover" src="{{ p8.images.first | img_url: '400x' }}" alt="{{ p8.title }}" loading="lazy" />
+          {% else %}<div class="ifs-cover" style="background:var(--c-bg3);border-radius:6px;"></div>{% endif %}
+        </div>
+        <p class="ifs-card-title">{{ p8.title | default: 'The Self-Led IFS Workbook' }}</p>
+      </div>
+
     </div>
   </section>
 
@@ -361,7 +384,7 @@
     <div class="ifs-final-inner">
       <h2>Your Inner Healing<br/>Starts Here</h2>
       <p>6 of the most powerful IFS books ever written — curated into one complete journey toward wholeness. Get instant access for just $29.</p>
-      <button class="ifs-btn ifs-btn-primary" onclick="ifsCheckout()">🛒 Get All 6 Books — $29</button>
+      <button class="ifs-btn ifs-btn-primary" onclick="ifsCheckout()">🛒 Get All 8 Books — $29</button>
       <div class="ifs-trust" style="margin-top:24px;">
         <div class="ifs-trust-item"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Instant Access</div>
         <div class="ifs-trust-item"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>$179 Value for $29</div>
@@ -369,13 +392,12 @@
       </div>
     </div>
   </section>
+  <!-- STICKY BAR -->
+  <div class="ifs-sticky" id="ifs-sticky">
+    <span class="ifs-sticky-text">IFS Deep Dive Bundle (8 Books) &mdash; <span>$29</span></span>
+    <button class="ifs-btn ifs-btn-primary ifs-btn-sm" onclick="ifsCheckout()">🛒 Get All 8 Books</button>
+  </div>
 
-</div>
-
-<!-- STICKY BAR -->
-<div class="ifs-sticky" id="ifs-sticky">
-  <span class="ifs-sticky-text">IFS Deep Dive Bundle — <span>$29.00</span></span>
-  <button class="ifs-btn ifs-btn-primary ifs-btn-sm" onclick="ifsCheckout()">Buy Now</button>
 </div>
 
 <script>
@@ -394,7 +416,7 @@
   function ifsCheckout() {
     const variants = [
       '{{ v1.id }}','{{ v2.id }}','{{ v3.id }}',
-      '{{ v4.id }}','{{ v5.id }}','{{ v6.id }}'
+      '{{ v4.id }}','{{ v5.id }}','{{ v6.id }}','{{ v7.id }}','{{ v8.id }}'
     ];
     if (variants.some(v => !v || v === '')) { alert('Bundle error. Please try again.'); return; }
     document.querySelectorAll('.ifs-btn-primary').forEach(b => { b.textContent = 'Processing…'; b.disabled = true; });

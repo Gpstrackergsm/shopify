@@ -10,6 +10,10 @@
 {% assign v5 = p5.variants.first %}
 {% assign p6 = all_products['the-self-led-internal-family-systems-workbook-learn-ifs-skills-to-understand-and-love-all-your-parts'] %}
 {% assign v6 = p6.variants.first %}
+{% assign p7 = all_products['waking-the-tiger-healing-trauma'] %}
+{% assign v7 = p7.variants.first %}
+{% assign p8 = all_products['daily-vagus-nerve-exercise-train-your-nervous-system-to-reduce-anxiety-improve-health-and-restore-mind-body-balance'] %}
+{% assign v8 = p8.variants.first %}
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -126,7 +130,7 @@
   .unb-label { display:block;text-align:center;font-size:0.8rem;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:var(--c-gold);margin-bottom:16px; }
   .unb-title { text-align:center;font-size:clamp(2rem,4.5vw,3.2rem);font-weight:900;letter-spacing:-1.5px;margin-bottom:60px;color:var(--c-text); }
 
-  .unb-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:32px;max-width:1100px;margin:0 auto; }
+  .unb-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:32px;max-width:1200px;margin:0 auto; }
 
   .unb-card {
     background:var(--c-bg);border:1px solid var(--c-border);border-radius:var(--c-radius);
@@ -158,17 +162,18 @@
   .unb-feat-desc { font-size:1rem;color:var(--c-muted);line-height:1.7; }
 
   /* ── STICKY ── */
-  .unb-sticky { position:fixed;bottom:0;left:0;right:0;z-index:999;padding:18px 32px;background:rgba(11,17,32,0.95);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-top:1px solid var(--c-border);display:flex;align-items:center;justify-content:center;gap:32px;transform:translateY(100%);transition:transform 0.4s cubic-bezier(0.4,0,0.2,1);box-shadow:0 -20px 60px rgba(0,0,0,0.7); }
+  .unb-sticky { position:fixed;bottom:0;left:0;right:0;z-index:999;padding:14px 28px;background:rgba(8,13,26,0.96);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-top:1px solid rgba(59,130,246,0.38);display:flex;align-items:center;justify-content:center;gap:24px;transform:translateY(100%);transition:transform 0.4s cubic-bezier(0.4,0,0.2,1);box-shadow:0 -12px 40px rgba(0,0,0,0.6);font-family:'Outfit',sans-serif; }
   .unb-sticky.show { transform:translateY(0); }
-  .unb-sticky-text { font-size:1.1rem;font-weight:700;color:var(--c-text); }
-  .unb-sticky-text span { color:var(--c-gold); }
+  .unb-sticky-text { font-size:1rem;font-weight:700;color:#f8fafc; }
+  .unb-sticky-text span { color:#60a5fa;font-weight:800; }
+  .unb-sticky .unb-btn-primary { background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#ffffff;box-shadow:0 4px 16px rgba(0,0,0,0.45); }
 
   /* ── FADE ── */
   .unb-fade { opacity:0;transform:translateY(32px);transition:opacity 0.75s ease,transform 0.75s ease; }
   .unb-fade.in { opacity:1;transform:translateY(0); }
   .unb-fade:nth-child(2){transition-delay:0.1s}.unb-fade:nth-child(3){transition-delay:0.2s}
   .unb-fade:nth-child(4){transition-delay:0.3s}.unb-fade:nth-child(5){transition-delay:0.4s}
-  .unb-fade:nth-child(6){transition-delay:0.5s}
+  .unb-fade:nth-child(6){transition-delay:0.5s}.unb-fade:nth-child(7){transition-delay:0.55s}.unb-fade:nth-child(8){transition-delay:0.65s}
 
   @media(max-width:900px){ .unb-grid{grid-template-columns:repeat(2,1fr);} .unb-feat-grid{grid-template-columns:1fr;} }
   @media(max-width:600px){ .unb-grid{grid-template-columns:repeat(2,1fr);gap:16px;} .unb-card{padding:24px 16px;} .unb-hero h1{letter-spacing:-1.5px;} .unb-sticky{flex-direction:column;gap:12px;padding:16px 20px;} .unb-price-main{font-size:4.5rem;} .unb-btn-primary{padding:18px 32px;width:100%;} }
@@ -200,13 +205,13 @@
       <div class="unb-price-row">
         <div class="unb-price-main"><sup>$</sup>29</div>
         <div class="unb-price-meta">
-          <span class="unb-price-was">$175.00 Value</span>
-          <span class="unb-save-pill">✦ Save 83%</span>
+          <span class="unb-price-was">$240.00 Value</span>
+          <span class="unb-save-pill">✦ Save 88%</span>
         </div>
       </div>
 
       <button class="unb-btn unb-btn-primary" id="unb-hero-cta" onclick="unbCheckout()">
-        🛒 Download All 6 Books — $29
+        🛒 Download All 8 Books — $29
       </button>
 
       <div class="unb-trust">
@@ -293,6 +298,24 @@
         <p class="unb-card-title">{{ p6.title | default: 'The Self-Led Internal Family Systems Workbook' }}</p>
       </div>
 
+      <div class="unb-card unb-fade">
+        <div class="unb-card-num">7</div>
+        <div class="unb-cover-wrap">
+          {% if p7.images.first %}<img class="unb-cover" src="{{ p7.images.first | img_url: '400x' }}" alt="{{ p7.title }}" loading="lazy" />
+          {% else %}<div class="unb-cover" style="background:var(--c-bg3);border-radius:6px;"></div>{% endif %}
+        </div>
+        <p class="unb-card-title">{{ p7.title | default: 'Waking the Tiger: Healing Trauma' }}</p>
+      </div>
+
+      <div class="unb-card unb-fade">
+        <div class="unb-card-num">8</div>
+        <div class="unb-cover-wrap">
+          {% if p8.images.first %}<img class="unb-cover" src="{{ p8.images.first | img_url: '400x' }}" alt="{{ p8.title }}" loading="lazy" />
+          {% else %}<div class="unb-cover" style="background:var(--c-bg3);border-radius:6px;"></div>{% endif %}
+        </div>
+        <p class="unb-card-title">{{ p8.title | default: 'Daily Vagus Nerve Exercise' }}</p>
+      </div>
+
     </div>
   </section>
 
@@ -319,16 +342,15 @@
     </div>
     
     <div style="margin-top: 80px; padding-bottom: 40px;">
-        <button class="unb-btn unb-btn-primary" onclick="unbCheckout()">🛒 Get All 6 Books — $29</button>
+        <button class="unb-btn unb-btn-primary" onclick="unbCheckout()">🛒 Get All 8 Books — $29</button>
     </div>
   </section>
+  <!-- STICKY BAR -->
+  <div class="unb-sticky" id="unb-sticky">
+    <span class="unb-sticky-text">Ultimate Nervous System Bundle (8 Books) &mdash; <span>$29</span></span>
+    <button class="unb-btn unb-btn-primary unb-btn-sm" onclick="unbCheckout()">🛒 Get All 8 Books</button>
+  </div>
 
-</div>
-
-<!-- STICKY BAR -->
-<div class="unb-sticky" id="unb-sticky">
-  <span class="unb-sticky-text">Ultimate Nervous System & Trauma Bundle — <span>$29.00</span></span>
-  <button class="unb-btn unb-btn-primary unb-btn-sm" onclick="unbCheckout()">Download Now</button>
 </div>
 
 <script>
@@ -349,7 +371,7 @@
   function unbCheckout() {
     const variants = [
       '{{ v1.id }}','{{ v2.id }}','{{ v3.id }}',
-      '{{ v4.id }}','{{ v5.id }}','{{ v6.id }}'
+      '{{ v4.id }}','{{ v5.id }}','{{ v6.id }}','{{ v7.id }}','{{ v8.id }}'
     ];
     if (variants.some(v => !v || v === '')) { alert('Bundle error. Please try again.'); return; }
     document.querySelectorAll('.unb-btn-primary').forEach(b => { b.textContent = 'Processing…'; b.disabled = true; });
