@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Build Your Bundle — Pick Any 7 Books for $19.99 | Psy-Cho</title>
-  <meta name="description" content="Pick any 7 bestselling psychology and trauma therapy books for just $19.99. Instant digital download. Over $100 in value." />
+  <title>Build Your Bundle — Pick Any 8 Books for $29 | Psy-Cho</title>
+  <meta name="description" content="Pick any 8 bestselling clinical psychology, EMDR, IFS, somatic, and trauma therapy books for just $29. Instant PDF download. Over $240 in value." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -47,6 +47,14 @@
     .hero-section h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; color: var(--brand-dark); line-height: 1.2; margin-bottom: 16px; }
     .hero-section p { font-size: 1.15rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto; }
     .price-tag { display: inline-block; background: var(--brand-light); color: var(--brand-dark); font-weight: 800; font-size: 1.5rem; padding: 8px 24px; border-radius: 999px; margin-top: 24px; border: 2px solid var(--brand); }
+
+    /* Filter Bar */
+    .filter-bar { max-width: 1200px; margin: 0 auto 28px; padding: 0 24px; display: flex; flex-direction: column; gap: 12px; align-items: center; }
+    .search-input { width: 100%; max-width: 480px; padding: 12px 16px; border: 2px solid var(--border); border-radius: 12px; font-size: 0.98rem; font-family: inherit; background: #fff; color: var(--text-primary); outline: none; transition: border-color 0.2s ease; }
+    .search-input:focus { border-color: var(--brand); }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .filter-pill { padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--border); background: #fff; color: var(--text-secondary); font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease; }
+    .filter-pill.active, .filter-pill:hover { background: var(--brand); border-color: var(--brand); color: #fff; }
 
     /* Grid */
     .grid-container { max-width: 1200px; margin: 0 auto; padding: 0 24px 60px; }
@@ -103,23 +111,36 @@
         <a href="/" class="bundle-logo">Psy-Cho</a>
       </div>
       <div class="progress-container">
-        <div class="progress-text"><span id="countDisplay">0</span> / 7 Selected</div>
+        <div class="progress-text"><span id="countDisplay">0</span> / 8 Selected</div>
         <div class="progress-dots" id="progressDots">
           <div class="progress-dot"></div><div class="progress-dot"></div><div class="progress-dot"></div>
           <div class="progress-dot"></div><div class="progress-dot"></div><div class="progress-dot"></div>
-          <div class="progress-dot"></div>
+          <div class="progress-dot"></div><div class="progress-dot"></div>
         </div>
       </div>
-      <button class="btn-checkout" id="headerCheckoutBtn" onclick="checkoutBundle()">🛒 Checkout Bundle</button>
+      <button class="btn-checkout" id="headerCheckoutBtn" onclick="checkoutBundle()">🛒 Checkout 8 Books ($29)</button>
     </div>
   </header>
 
   <!-- Hero Area -->
   <section class="hero-section">
-    <h1>7 Bestselling Books for Less Than the Price of One</h1>
-    <p>Only $19.99 — That's less than $3 per book.<br>One smart decision today. A lifetime of upgraded thinking.</p>
-    <div class="price-tag">Select any 7 books to build your bundle.</div>
+    <h1>Pick Any 8 Clinical Books for $29</h1>
+    <p>Just $3.62 per book — normally $240+ separately.<br>Build your exact library with zero duplicates. Instant PDF download, no subscription.</p>
+    <div class="price-tag">Select any 8 books to unlock your $29 bundle.</div>
   </section>
+
+  <!-- Search & Modality Filter -->
+  <div class="filter-bar">
+    <input type="search" id="bookSearch" class="search-input" placeholder="Search by title, author, or modality (e.g. EMDR, IFS, DBT, somatic)..." oninput="filterBooks()" />
+    <div class="filter-pills" id="filterPills">
+      <button type="button" class="filter-pill active" onclick="setCategory('all', this)">All Books</button>
+      <button type="button" class="filter-pill" onclick="setCategory('ifs', this)">IFS &amp; Parts Work</button>
+      <button type="button" class="filter-pill" onclick="setCategory('emdr', this)">EMDR &amp; Trauma</button>
+      <button type="button" class="filter-pill" onclick="setCategory('somatic', this)">Somatic &amp; Polyvagal</button>
+      <button type="button" class="filter-pill" onclick="setCategory('dbt', this)">DBT &amp; CBT</button>
+      <button type="button" class="filter-pill" onclick="setCategory('clinical', this)">Child, ADHD &amp; Clinical</button>
+    </div>
+  </div>
 
   <!-- Product Grid -->
   <section class="grid-container">
@@ -133,78 +154,83 @@
 
   <!-- Mobile CTA -->
   <div class="mobile-cta">
-    <button class="btn-checkout" id="mobileCheckoutBtn" style="width: 100%;" onclick="checkoutBundle()">🛒 Checkout Bundle</button>
+    <button class="btn-checkout" id="mobileCheckoutBtn" style="width: 100%;" onclick="checkoutBundle()">🛒 Checkout 8 Books ($29)</button>
   </div>
 
   <script>
-    const MAX_SELECTIONS = 7;
+    const MAX_SELECTIONS = 8;
     let selectedVariants = new Set();
-    
-    // Product Handles — full curated psychology & therapy library
-    const handles = [
+    let activeCategory = 'all';
+
+    // Product Catalog — full curated clinical psychology & therapy library (60 titles)
+    const catalog = [
       // IFS & Parts Work
-      "the-self-led-internal-family-systems-workbook-learn-ifs-skills-to-understand-and-love-all-your-parts",
-      "the-internal-family-systems-workbook-a-guide-to-discover-your-self-and-heal-your-parts-sounds-true-inner-workbooks",
-      "the-internal-family-systems-workbook-an-ifs-therapy-skills-training-manual-for-beginners-heal-trauma-calm-anxiety-inner-chaos-build-confidence-and-your-inner-child-acceptance-therapy",
-      "internal-family-systems-skills-training-manual-trauma-informed-treatment-for-anxiety-depression-ptsd-substance-abuse",
-      "self-therapy-a-step-by-step-guide-to-creating-wholeness-using-ifs-a-cutting-edge-psychotherapy",
-      "you-are-the-one-youve-been-waiting-for-internal-family-systems",
-      "parts-work-an-illustrated-guide-to-your-inner-life-by-tom-holmes",
-      "quieting-the-storm-within-an-illustrated-introduction-to-your-parts-through-internal-family-systems-and-beyond",
-      "outshining-trauma-a-new-vision-of-radical-self-compassion-integrating-internal-family-systems-and-buddhist-meditation",
-      "transcending-trauma-healing-complex-ptsd-with-internal-family-systems",
+      { h: "the-self-led-internal-family-systems-workbook-learn-ifs-skills-to-understand-and-love-all-your-parts", c: "ifs" },
+      { h: "the-internal-family-systems-workbook-a-guide-to-discover-your-self-and-heal-your-parts-sounds-true-inner-workbooks", c: "ifs" },
+      { h: "the-internal-family-systems-workbook-an-ifs-therapy-skills-training-manual-for-beginners-heal-trauma-calm-anxiety-inner-chaos-build-confidence-and-your-inner-child-acceptance-therapy", c: "ifs" },
+      { h: "internal-family-systems-skills-training-manual-trauma-informed-treatment-for-anxiety-depression-ptsd-substance-abuse", c: "ifs" },
+      { h: "self-therapy-a-step-by-step-guide-to-creating-wholeness-using-ifs-a-cutting-edge-psychotherapy", c: "ifs" },
+      { h: "you-are-the-one-youve-been-waiting-for-internal-family-systems", c: "ifs" },
+      { h: "parts-work-an-illustrated-guide-to-your-inner-life-by-tom-holmes", c: "ifs" },
+      { h: "quieting-the-storm-within-an-illustrated-introduction-to-your-parts-through-internal-family-systems-and-beyond", c: "ifs" },
+      { h: "outshining-trauma-a-new-vision-of-radical-self-compassion-integrating-internal-family-systems-and-buddhist-meditation", c: "ifs" },
+      { h: "transcending-trauma-healing-complex-ptsd-with-internal-family-systems", c: "ifs" },
       // Somatic & Nervous System
-      "somatic-internal-family-systems-therapy-awareness-breath-resonance-movement-and-touch-in-practice-endorsed-by-top-experts-in-therapeutic-healing-modalities",
-      "the-somatic-therapy-handbook-a-transformative-guide-to-trauma-recovery-anxiety-relief-nervous-system-regulation-and-releasing-emotional-blockages-body-soul-mind-body-trauma-recovery",
-      "somatic-exercises-for-nervous-system-regulation-35-beginner-intermediate-techniques-to-reduce-anxiety-tone-your-vagus-nerve-in-under-10-minutes-a-day-anxiety-relief",
-      "anchored-how-to-befriend-your-nervous-system-using-polyvagal-theory",
-      "daily-vagus-nerve-exercise-train-your-nervous-system-to-reduce-anxiety-improve-health-and-restore-mind-body-balance",
-      "waking-the-tiger-healing-trauma",
-      // Trauma & PTSD
-      "the-body-keeps-the-score-brain-mind-and-body-in-the-healing-of-trauma",
-      "healing-the-fragmented-selves-of-trauma-survivors",
-      "what-my-bones-know-a-memoir-of-healing-from-complex-trauma",
-      "the-boy-who-was-raised-as-a-dog-and-other-stories-from-a-child-psychiatrists-notebook-what-traumatized-children-can-teach-us-about-loss-love-and-healing",
-      "attachment-focused-emdr-healing-relational-trauma",
-      "the-emdr-workbook-for-trauma-and-ptsd-skills-to-manage-triggers-move-beyond-traumatic-memories-and-take-back-your-life",
-      "embracing-our-fragmented-selves-a-workbook-for-trauma-survivors-and-therapists",
-      "the-practical-guide-for-healing-developmental-trauma",
-      "working-with-attachment-trauma-clinical-application-of-the-adult-attachment-projective-picture-system",
-      "superhero-therapy-for-anxiety-and-trauma",
+      { h: "somatic-internal-family-systems-therapy-awareness-breath-resonance-movement-and-touch-in-practice-endorsed-by-top-experts-in-therapeutic-healing-modalities", c: "somatic" },
+      { h: "the-somatic-therapy-handbook-a-transformative-guide-to-trauma-recovery-anxiety-relief-nervous-system-regulation-and-releasing-emotional-blockages-body-soul-mind-body-trauma-recovery", c: "somatic" },
+      { h: "somatic-exercises-for-nervous-system-regulation-35-beginner-intermediate-techniques-to-reduce-anxiety-tone-your-vagus-nerve-in-under-10-minutes-a-day-anxiety-relief", c: "somatic" },
+      { h: "anchored-how-to-befriend-your-nervous-system-using-polyvagal-theory", c: "somatic" },
+      { h: "daily-vagus-nerve-exercise-train-your-nervous-system-to-reduce-anxiety-improve-health-and-restore-mind-body-balance", c: "somatic" },
+      { h: "waking-the-tiger-healing-trauma", c: "somatic" },
+      // EMDR & Trauma
+      { h: "attachment-focused-emdr-healing-relational-trauma", c: "emdr" },
+      { h: "emdr-and-attachment-focused-trauma-therapy-for-adults-reclaiming-authentic-self-and-healthy-attachments", c: "emdr" },
+      { h: "the-emdr-workbook-for-trauma-and-ptsd-skills-to-manage-triggers-move-beyond-traumatic-memories-and-take-back-your-life", c: "emdr" },
+      { h: "working-with-attachment-trauma-clinical-application-of-the-adult-attachment-projective-picture-system", c: "emdr" },
+      { h: "emotion-in-posttraumatic-stress-disorder-etiology-assessment-neurobiology-and-treatment", c: "emdr" },
+      { h: "healing-developmental-trauma-how-early-trauma-affects-self-regulation-self-image-and-the-capacity-for-relationship", c: "emdr" },
+      { h: "the-practical-guide-for-healing-developmental-trauma", c: "emdr" },
+      { h: "the-body-keeps-the-score-brain-mind-and-body-in-the-healing-of-trauma", c: "emdr" },
+      { h: "healing-the-fragmented-selves-of-trauma-survivors", c: "emdr" },
+      { h: "embracing-our-fragmented-selves-a-workbook-for-trauma-survivors-and-therapists", c: "emdr" },
+      { h: "what-my-bones-know-a-memoir-of-healing-from-complex-trauma", c: "emdr" },
+      { h: "the-boy-who-was-raised-as-a-dog-and-other-stories-from-a-child-psychiatrists-notebook-what-traumatized-children-can-teach-us-about-loss-love-and-healing", c: "emdr" },
+      { h: "superhero-therapy-for-anxiety-and-trauma", c: "emdr" },
       // DBT & CBT
-      "the-dialectical-behavior-therapy-skills-workbook-for-anger-using-dbt-mindfulness-and-emotion-regulation-skills-to-manage-anger-new-harbinger-self-help-workbooks",
-      "dbt-skills-training-handouts-and-worksheets-revised-edition-spiral-bound-paperback-by-marsha-m-linehan-author",
-      "dont-let-your-emotions-run-your-life-how-dialectical-behavior-therapy-can-put-you-in-control",
-      "dialectical-behavior-therapy-workbook",
-      "the-neurodivergent-friendly-workbook-of-dbt-skills",
-      "the-cbt-flip-chart-an-evidence-based-psychoeducational-tool-for-anxiety",
-      "pattern-focused-therapy-highly-effective-cbt-practice-in-mental-health-and-integrated-care-settings-first-edition",
-      "cognitive-behavioural-therapy-workbook-for-dummies",
-      "stop-overthinking-3-books-in-1-overthinking-self-discipline-cognitive-behavioral-therapy-declutter-your-mind-create-atomic-habits-and-happiness-to-manage-anger-stress-anxiety-and-depression",
-      // Anger & Emotion
-      "the-anger-workbook-for-women-how-to-keep-your-anger-from-undermining-your-self-esteem-your-emotional-balance-and-your-relationships",
-      "anger-management-workbook-for-men-take-control-of-your-anger-and-master-your-emotions",
-      "destroyyouranger-0",
-      "permission-to-feel-the-power-of-emotional-intelligence-to-achieve-well-being-and-success",
-      "emotional-intelligence-2-0",
-      "master-your-emotions-develop-emotional-intelligence-and-discover-the-essential-rules-of-when-and-how-to-control-your-feelings",
-      "essential-art-therapy-exercises-effective-techniques-to-manage-anxiety-depression-and-ptsd",
-      // Mindfulness & Acceptance
-      "radical-acceptance-embracing-your-life-with-the-heart-of-a-buddha",
-      "mindfulness-meditation",
-      // Clinical & Practitioner Tools
-      "the-making-of-a-therapist-a-practical-guide-for-the-inner-journey-norton-series-on-interpersonal-neurobiology",
-      "the-guide-to-play-therapy-documentation-and-parent-consultation",
-      "play-therapy-4th-edition",
-      "transformational-chairwork-using-psychotherapeutic-dialogues-in-clinical-practice",
-      "evidence-based-counselling-psychotherapy-for-the-21st-century-practitioner",
-      "gender-power-and-global-social-justice-the-healing-power-of-psychotherapy",
-      // ADHD & Neurodivergent
-      "taking-charge-of-adult-adhd-proven-strategies-to-succeed-at-work-at-home-and-in-relationships",
+      { h: "dbt-skills-training-handouts-and-worksheets-revised-edition-spiral-bound-paperback-by-marsha-m-linehan-author", c: "dbt" },
+      { h: "the-neurodivergent-friendly-workbook-of-dbt-skills", c: "dbt" },
+      { h: "the-dialectical-behavior-therapy-skills-workbook-for-anger-using-dbt-mindfulness-and-emotion-regulation-skills-to-manage-anger-new-harbinger-self-help-workbooks", c: "dbt" },
+      { h: "dont-let-your-emotions-run-your-life-how-dialectical-behavior-therapy-can-put-you-in-control", c: "dbt" },
+      { h: "dialectical-behavior-therapy-workbook", c: "dbt" },
+      { h: "the-cbt-flip-chart-an-evidence-based-psychoeducational-tool-for-anxiety", c: "dbt" },
+      { h: "pattern-focused-therapy-highly-effective-cbt-practice-in-mental-health-and-integrated-care-settings-first-edition", c: "dbt" },
+      { h: "cognitive-behavioural-therapy-workbook-for-dummies", c: "dbt" },
+      { h: "stop-overthinking-3-books-in-1-overthinking-self-discipline-cognitive-behavioral-therapy-declutter-your-mind-create-atomic-habits-and-happiness-to-manage-anger-stress-anxiety-and-depression", c: "dbt" },
+      // Anger, Emotion & Mindfulness
+      { h: "the-anger-workbook-for-women-how-to-keep-your-anger-from-undermining-your-self-esteem-your-emotional-balance-and-your-relationships", c: "dbt" },
+      { h: "anger-management-workbook-for-men-take-control-of-your-anger-and-master-your-emotions", c: "dbt" },
+      { h: "destroyyouranger-0", c: "dbt" },
+      { h: "permission-to-feel-the-power-of-emotional-intelligence-to-achieve-well-being-and-success", c: "clinical" },
+      { h: "emotional-intelligence-2-0", c: "clinical" },
+      { h: "master-your-emotions-develop-emotional-intelligence-and-discover-the-essential-rules-of-when-and-how-to-control-your-feelings", c: "clinical" },
+      { h: "essential-art-therapy-exercises-effective-techniques-to-manage-anxiety-depression-and-ptsd", c: "clinical" },
+      { h: "radical-acceptance-embracing-your-life-with-the-heart-of-a-buddha", c: "somatic" },
+      { h: "mindfulness-meditation", c: "somatic" },
+      // Clinical, Child, Play Therapy & ADHD
+      { h: "cbt-toolbox-for-children-and-adolescents-over-200-worksheets-exercises-for-trauma-adhd-autism-anxiety-depression-conduct-disorders", c: "clinical" },
+      { h: "play-therapy-4th-edition", c: "clinical" },
+      { h: "the-guide-to-play-therapy-documentation-and-parent-consultation", c: "clinical" },
+      { h: "taking-charge-of-adult-adhd-proven-strategies-to-succeed-at-work-at-home-and-in-relationships", c: "clinical" },
+      { h: "transformational-chairwork-using-psychotherapeutic-dialogues-in-clinical-practice", c: "clinical" },
+      { h: "the-making-of-a-therapist-a-practical-guide-for-the-inner-journey-norton-series-on-interpersonal-neurobiology", c: "clinical" },
+      { h: "evidence-based-counselling-psychotherapy-for-the-21st-century-practitioner", c: "clinical" },
+      { h: "motivational-interviewing-in-health-care-helping-patients-change-behavior-applications-of-motivational-interviewing-series", c: "clinical" },
+      { h: "practical-counselling-and-helping-skills", c: "clinical" },
+      { h: "gender-power-and-global-social-justice-the-healing-power-of-psychotherapy", c: "clinical" },
       // Psychology Essentials
-      "the-psychology-book-big-ideas-simply-explained",
-      "mans-search-for-meaning",
-      "influence-the-psychology-of-persuasion-revised-edition",
+      { h: "the-psychology-book-big-ideas-simply-explained", c: "clinical" },
+      { h: "mans-search-for-meaning", c: "clinical" },
+      { h: "influence-the-psychology-of-persuasion-revised-edition", c: "clinical" },
     ];
 
     // DOM Elements
@@ -216,27 +242,32 @@
     const loadingOverlay = document.getElementById('loadingOverlay');
 
     // Fetch all products via AJAX to bypass Liquid 20-product limit
-    Promise.all(handles.map(handle => 
-      fetch('/products/' + handle + '.js')
-        .then(r => r.ok ? r.json() : null)
+    Promise.all(catalog.map(item =>
+      fetch('/products/' + item.h + '.js')
+        .then(r => r.ok ? r.json().then(p => ({ product: p, cat: item.c })) : null)
         .catch(() => null)
-    )).then(products => {
+    )).then(results => {
       grid.innerHTML = ''; // clear loader
-      
-      products.forEach(product => {
-        if (!product || !product.available) return;
-        
-        const variantId = product.variants[0].id;
-        const imgUrl = product.featured_image 
+      const seenIds = new Set();
+
+      results.forEach(entry => {
+        if (!entry || !entry.product || !entry.product.available) return;
+        const product = entry.product;
+        const variantId = String(product.variants[0].id);
+        if (seenIds.has(variantId)) return;
+        seenIds.add(variantId);
+
+        const imgUrl = product.featured_image
           ? product.featured_image.replace('.jpg', '_400x.jpg').replace('.png', '_400x.png')
           : '';
+        const safeTitle = product.title.replace(/"/g, '&quot;');
 
         const cardHTML = `
-          <div class="product-card" data-variant-id="${variantId}" onclick="toggleProduct(this, '${variantId}')">
+          <div class="product-card" data-variant-id="${variantId}" data-cat="${entry.cat}" data-title="${safeTitle.toLowerCase()}" onclick="toggleProduct(this, '${variantId}')">
             <div class="check-icon">✓</div>
             <div class="product-img-wrap">
-              ${imgUrl 
-                ? `<img src="${imgUrl}" alt="${product.title.replace(/"/g, '&quot;')}" class="product-img" loading="lazy" />`
+              ${imgUrl
+                ? `<img src="${imgUrl}" alt="${safeTitle}" class="product-img" loading="lazy" />`
                 : `<div style="width:100%; height:100%; background:#e2e8f0; border-radius:8px; display:flex; align-items:center; justify-content:center; color:#a0aec0;">No Image</div>`
               }
             </div>
@@ -246,32 +277,46 @@
         `;
         grid.insertAdjacentHTML('beforeend', cardHTML);
       });
-      
+
       updateUI();
     });
+
+    window.setCategory = function(cat, btn) {
+      activeCategory = cat;
+      document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      filterBooks();
+    };
+
+    window.filterBooks = function() {
+      const q = (document.getElementById('bookSearch')?.value || '').trim().toLowerCase();
+      document.querySelectorAll('.product-card').forEach(card => {
+        const matchCat = activeCategory === 'all' || card.dataset.cat === activeCategory;
+        const matchText = !q || (card.dataset.title || '').includes(q);
+        card.style.display = (matchCat && matchText) ? '' : 'none';
+      });
+    };
 
     window.toggleProduct = function(cardElement, variantId) {
       if (selectedVariants.has(variantId)) {
         selectedVariants.delete(variantId);
         cardElement.classList.remove('selected');
         cardElement.querySelector('.btn-select').textContent = 'Select';
-      } 
+      }
       else if (selectedVariants.size < MAX_SELECTIONS) {
         selectedVariants.add(variantId);
         cardElement.classList.add('selected');
         cardElement.querySelector('.btn-select').textContent = 'Selected';
       }
       updateUI();
-    }
+    };
 
     function updateUI() {
       const count = selectedVariants.size;
       const allCards = document.querySelectorAll('.product-card');
-      
-      // Update text
+
       countDisplay.textContent = count;
-      
-      // Update dots
+
       progressDots.forEach((dot, index) => {
         if (index < count) {
           dot.classList.add('filled');
@@ -279,8 +324,7 @@
           dot.classList.remove('filled');
         }
       });
-      
-      // Manage disabled state
+
       if (count >= MAX_SELECTIONS) {
         allCards.forEach(card => {
           if (!card.classList.contains('selected')) {
@@ -289,8 +333,8 @@
         });
         headerBtn.classList.add('active');
         mobileBtn.classList.add('active');
-        headerBtn.textContent = '🛒 Checkout Bundle';
-        mobileBtn.textContent = '🛒 Checkout Bundle';
+        headerBtn.textContent = '🛒 Checkout 8 Books ($29)';
+        mobileBtn.textContent = '🛒 Checkout 8 Books ($29)';
       } else {
         allCards.forEach(card => {
           card.classList.remove('disabled');
@@ -305,7 +349,7 @@
 
     window.checkoutBundle = function() {
       if (selectedVariants.size !== MAX_SELECTIONS) return;
-      
+
       loadingOverlay.classList.add('active');
       const items = Array.from(selectedVariants).map(id => ({ id: id, quantity: 1 }));
 
@@ -322,7 +366,7 @@
           alert("There was an error processing your bundle. Please try again.");
           loadingOverlay.classList.remove('active');
         });
-    }
+    };
   </script>
 
 </body>
