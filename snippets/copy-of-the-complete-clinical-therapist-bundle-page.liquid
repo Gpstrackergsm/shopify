@@ -8,22 +8,20 @@
 {% assign v4 = p4.variants.first %}
 {% assign p5 = all_products['the-making-of-a-therapist-a-practical-guide-for-the-inner-journey-norton-series-on-interpersonal-neurobiology'] %}
 {% assign v5 = p5.variants.first %}
-{% assign p6 = all_products['master-your-emotions-develop-emotional-intelligence-and-discover-the-essential-rules-of-when-and-how-to-control-your-feelings'] %}
+{% assign p6 = all_products['practical-counselling-and-helping-skills'] %}
 {% assign v6 = p6.variants.first %}
-{% assign p7 = all_products['practical-counselling-and-helping-skills'] %}
+{% assign p7 = all_products['motivational-interviewing-in-health-care-helping-patients-change-behavior-applications-of-motivational-interviewing-series'] %}
 {% assign v7 = p7.variants.first %}
-{% assign p8 = all_products['motivational-interviewing-in-health-care-helping-patients-change-behavior-applications-of-motivational-interviewing-series'] %}
+{% assign p8 = all_products['pattern-focused-therapy-highly-effective-cbt-practice-in-mental-health-and-integrated-care-settings-first-edition'] %}
 {% assign v8 = p8.variants.first %}
-{% assign p9 = all_products['pattern-focused-therapy-highly-effective-cbt-practice-in-mental-health-and-integrated-care-settings-first-edition'] %}
-{% assign v9 = p9.variants.first %}
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Complete Clinical Therapist Bundle — 9 Books</title>
-  <meta name="description" content="Get all nine essential books on clinical therapy, CBT, EMDR, Motivational Interviewing and counselling skills for one low price of $29." />
+  <title>The Complete Clinical Therapist Bundle — 8 Books</title>
+  <meta name="description" content="Get all eight essential books on clinical therapy, CBT, EMDR, Motivational Interviewing, Pattern-Focused Therapy, and counselling skills for one low price of $29." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -108,15 +106,15 @@
   <header class="bundle-hero">
     <div class="hero-badge">Limited Time Offer</div>
     <h1>The Complete Clinical Therapist Bundle</h1>
-    <p>Master Cognitive Behavioural Therapy, EMDR, Motivational Interviewing, and Counselling Skills with this ultimate 9-book collection.</p>
+    <p>Master Cognitive Behavioural Therapy, EMDR, Motivational Interviewing, Pattern-Focused Therapy, and Counselling Skills with this 8-book clinical collection.</p>
     
     <div class="price-block">
       <span class="price-current">$29.00</span>
-      <span class="price-original">$190.00 Value</span>
+      <span class="price-original">$240.00 Value</span>
     </div>
 
     <button id="hero-btn" class="btn btn-primary" onclick="checkoutBundle()">
-      🛒 Get All 9 Books for $29
+      🛒 Get All 8 Books for $29
     </button>
     <div style="margin-top: 16px; font-size: 0.9rem; color: var(--text-secondary); font-weight: 500;">
       Instant PDF Download • Secure Checkout
@@ -124,14 +122,14 @@
   </header>
 
   <div class="trust-bar">
-    <div class="trust-item"><span>📘</span> 9 Complete Books</div>
+    <div class="trust-item"><span>📘</span> 8 Complete Books</div>
     <div class="trust-item"><span>⚡</span> Instant Digital Access</div>
     <div class="trust-item"><span>🧠</span> Evidence-Based Techniques</div>
   </div>
 
   <section class="books-section">
     <h2 class="section-title">What's Inside The Bundle</h2>
-    <p class="section-subtitle">6 original titles + 3 newly added books</p>
+    <p class="section-subtitle">5 core clinical manuals + 3 newly added practitioner guides</p>
     <div class="books-grid">
       
       <!-- Book 1 -->
@@ -184,14 +182,15 @@
         <h3 class="book-title">{{ p5.title | default: "The Making of a Therapist" }}</h3>
       </div>
 
-      <!-- Book 6 -->
-      <div class="book-card">
+      <!-- Book 6 — NEW -->
+      <div class="book-card is-new">
+        <span class="new-badge">NEW</span>
         {% if p6.images.first %}
           <img src="{{ p6.images.first | img_url: '600x' }}" alt="{{ p6.title }}" class="book-img" loading="lazy" />
         {% else %}
           <div class="book-img" style="background: #e2e8f0; display:flex; align-items:center; justify-content:center;">Book 6</div>
         {% endif %}
-        <h3 class="book-title">{{ p6.title | default: "Master Your Emotions" }}</h3>
+        <h3 class="book-title">{{ p6.title | default: "Practical Counselling and Helping Skills" }}</h3>
       </div>
 
       <!-- Book 7 — NEW -->
@@ -202,7 +201,7 @@
         {% else %}
           <div class="book-img" style="background: #e2e8f0; display:flex; align-items:center; justify-content:center;">Book 7</div>
         {% endif %}
-        <h3 class="book-title">{{ p7.title | default: "Practical Counselling and Helping Skills" }}</h3>
+        <h3 class="book-title">{{ p7.title | default: "Motivational Interviewing in Health Care" }}</h3>
       </div>
 
       <!-- Book 8 — NEW -->
@@ -213,18 +212,7 @@
         {% else %}
           <div class="book-img" style="background: #e2e8f0; display:flex; align-items:center; justify-content:center;">Book 8</div>
         {% endif %}
-        <h3 class="book-title">{{ p8.title | default: "Motivational Interviewing in Health Care" }}</h3>
-      </div>
-
-      <!-- Book 9 — NEW -->
-      <div class="book-card is-new">
-        <span class="new-badge">NEW</span>
-        {% if p9.images.first %}
-          <img src="{{ p9.images.first | img_url: '600x' }}" alt="{{ p9.title }}" class="book-img" loading="lazy" />
-        {% else %}
-          <div class="book-img" style="background: #e2e8f0; display:flex; align-items:center; justify-content:center;">Book 9</div>
-        {% endif %}
-        <h3 class="book-title">{{ p9.title | default: "Pattern Focused Therapy" }}</h3>
+        <h3 class="book-title">{{ p8.title | default: "Pattern Focused Therapy" }}</h3>
       </div>
 
     </div>
@@ -232,14 +220,14 @@
 
   <div class="bundle-hero" style="background: var(--brand-dark); color: #fff;">
     <h2 style="font-size: 2.5rem; margin-bottom: 24px; color: #fff;">Start Your Clinical Journey Today</h2>
-    <p style="color: rgba(255,255,255,0.8);">Get instant access to all nine books and begin applying these evidence-based techniques immediately.</p>
+    <p style="color: rgba(255,255,255,0.8);">Get instant access to all eight books and begin applying these evidence-based techniques immediately.</p>
     <button class="btn btn-primary" onclick="checkoutBundle()" style="background: #fff; color: var(--brand-dark); box-shadow: none;">
       🛒 Get The Bundle — $29
     </button>
   </div>
 
   <div class="sticky-cta" id="sticky-cta">
-    <div class="sticky-cta-text">Clinical Therapist Bundle — $29.00</div>
+    <div class="sticky-cta-text">Clinical Therapist Bundle (8 Books) — $29.00</div>
     <button class="btn btn-primary btn-sm" onclick="checkoutBundle()">Buy Now</button>
   </div>
 
@@ -261,7 +249,7 @@
       const variants = [
         '{{ v1.id }}', '{{ v2.id }}', '{{ v3.id }}',
         '{{ v4.id }}', '{{ v5.id }}', '{{ v6.id }}',
-        '{{ v7.id }}', '{{ v8.id }}', '{{ v9.id }}'
+        '{{ v7.id }}', '{{ v8.id }}'
       ];
 
       if (variants.some(v => !v)) {
