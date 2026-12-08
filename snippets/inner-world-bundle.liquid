@@ -1,6 +1,6 @@
-{% assign p1 = all_products['cbt-toolbox-for-children-and-adolescents-over-200-worksheets-exercises-for-trauma-adhd-autism-anxiety-depression-conduct-disorders'] %}
+{% assign p1 = all_products['the-neurodivergent-friendly-workbook-of-dbt-skills'] %}
 {% assign v1 = p1.variants.first %}
-{% assign p2 = all_products['maps-of-meaning-the-architecture-of-belief'] %}
+{% assign p2 = all_products['transcending-trauma-healing-complex-ptsd-with-internal-family-systems'] %}
 {% assign v2 = p2.variants.first %}
 {% assign p3 = all_products['permission-to-feel-the-power-of-emotional-intelligence-to-achieve-well-being-and-success'] %}
 {% assign v3 = p3.variants.first %}
@@ -262,7 +262,7 @@
       <p>These six books represent the best of modern psychology — practical workbooks, landmark memoirs, and groundbreaking theory — handpicked because they change how you understand yourself and the world around you.</p>
       <div class="ltb-pillars">
         <div class="ltb-pillar"><span class="ltb-pillar-icon">&#129504;</span><span class="ltb-pillar-name">CBT &amp; Skills</span></div>
-        <div class="ltb-pillar"><span class="ltb-pillar-icon">&#128161;</span><span class="ltb-pillar-name">Belief &amp; Meaning</span></div>
+        <div class="ltb-pillar"><span class="ltb-pillar-icon">&#128161;</span><span class="ltb-pillar-name">Complex Trauma &amp; DBT</span></div>
         <div class="ltb-pillar"><span class="ltb-pillar-icon">&#10084;&#65039;</span><span class="ltb-pillar-name">Emotional Intelligence</span></div>
         <div class="ltb-pillar"><span class="ltb-pillar-icon">&#129657;</span><span class="ltb-pillar-name">Trauma Healing</span></div>
         <div class="ltb-pillar"><span class="ltb-pillar-icon">&#127744;</span><span class="ltb-pillar-name">IFS Parts Work</span></div>
@@ -283,7 +283,7 @@
           {% if p1.images.first %}<img class="ltb-cover" src="{{ p1.images.first | img_url: '400x' }}" alt="{{ p1.title }}" loading="lazy" />
           {% else %}<div class="ltb-cover" style="background:var(--c-bg3);border-radius:6px;"></div>{% endif %}
         </div>
-        <p class="ltb-card-title">{{ p1.title | default: 'CBT Toolbox for Children and Adolescents' }}</p>
+        <p class="ltb-card-title">{{ p1.title | default: 'The Neurodivergent Friendly Workbook of DBT Skills' }}</p>
       </div>
 
       <div class="ltb-card ltb-fade">
@@ -292,7 +292,7 @@
           {% if p2.images.first %}<img class="ltb-cover" src="{{ p2.images.first | img_url: '400x' }}" alt="{{ p2.title }}" loading="lazy" />
           {% else %}<div class="ltb-cover" style="background:var(--c-bg3);border-radius:6px;"></div>{% endif %}
         </div>
-        <p class="ltb-card-title">{{ p2.title | default: 'Maps of Meaning: The Architecture of Belief' }}</p>
+        <p class="ltb-card-title">{{ p2.title | default: 'Transcending Trauma' }}</p>
       </div>
 
       <div class="ltb-card ltb-fade">

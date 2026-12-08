@@ -55,6 +55,12 @@
     .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
     .filter-pill { padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--border); background: #fff; color: var(--text-secondary); font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease; }
     .filter-pill.active, .filter-pill:hover { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .quick-fill-bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
+    .quick-fill-label { font-size: 0.8rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.04em; }
+    .quick-fill-btn { padding: 6px 13px; border-radius: 999px; border: 1.5px solid var(--brand); background: var(--brand-light); color: var(--brand-dark); font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: all 0.2s ease; }
+    .quick-fill-btn:hover { background: var(--brand); color: #fff; }
+    .quick-fill-clear { padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--border); background: #fff; color: var(--text-secondary); font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+    .quick-fill-clear:hover { border-color: #cbd5e0; color: var(--text-primary); }
 
     /* Grid */
     .grid-container { max-width: 1200px; margin: 0 auto; padding: 0 24px 60px; }
@@ -140,6 +146,13 @@
       <button type="button" class="filter-pill" onclick="setCategory('dbt', this)">DBT &amp; CBT</button>
       <button type="button" class="filter-pill" onclick="setCategory('clinical', this)">Child, ADHD &amp; Clinical</button>
     </div>
+    <div class="quick-fill-bar">
+      <span class="quick-fill-label">1-Tap Presets:</span>
+      <button type="button" class="quick-fill-btn" onclick="applyPreset('bestsellers')">⚡ Fill 8 Bestsellers</button>
+      <button type="button" class="quick-fill-btn" onclick="applyPreset('trauma')">⚡ Fill 8 Trauma &amp; EMDR</button>
+      <button type="button" class="quick-fill-btn" onclick="applyPreset('dbt')">⚡ Fill 8 DBT &amp; CBT</button>
+      <button type="button" class="quick-fill-clear" onclick="clearSelection()">Clear</button>
+    </div>
   </div>
 
   <!-- Product Grid -->
@@ -162,7 +175,7 @@
     let selectedVariants = new Set();
     let activeCategory = 'all';
 
-    // Product Catalog — full curated clinical psychology & therapy library (60 titles)
+    // Product Catalog — full curated clinical psychology & therapy library (58 titles)
     const catalog = [
       // IFS & Parts Work
       { h: "the-self-led-internal-family-systems-workbook-learn-ifs-skills-to-understand-and-love-all-your-parts", c: "ifs" },
@@ -188,7 +201,6 @@
       { h: "the-emdr-workbook-for-trauma-and-ptsd-skills-to-manage-triggers-move-beyond-traumatic-memories-and-take-back-your-life", c: "emdr" },
       { h: "working-with-attachment-trauma-clinical-application-of-the-adult-attachment-projective-picture-system", c: "emdr" },
       { h: "emotion-in-posttraumatic-stress-disorder-etiology-assessment-neurobiology-and-treatment", c: "emdr" },
-      { h: "healing-developmental-trauma-how-early-trauma-affects-self-regulation-self-image-and-the-capacity-for-relationship", c: "emdr" },
       { h: "the-practical-guide-for-healing-developmental-trauma", c: "emdr" },
       { h: "the-body-keeps-the-score-brain-mind-and-body-in-the-healing-of-trauma", c: "emdr" },
       { h: "healing-the-fragmented-selves-of-trauma-survivors", c: "emdr" },
@@ -217,7 +229,6 @@
       { h: "radical-acceptance-embracing-your-life-with-the-heart-of-a-buddha", c: "somatic" },
       { h: "mindfulness-meditation", c: "somatic" },
       // Clinical, Child, Play Therapy & ADHD
-      { h: "cbt-toolbox-for-children-and-adolescents-over-200-worksheets-exercises-for-trauma-adhd-autism-anxiety-depression-conduct-disorders", c: "clinical" },
       { h: "play-therapy-4th-edition", c: "clinical" },
       { h: "the-guide-to-play-therapy-documentation-and-parent-consultation", c: "clinical" },
       { h: "taking-charge-of-adult-adhd-proven-strategies-to-succeed-at-work-at-home-and-in-relationships", c: "clinical" },
@@ -263,7 +274,7 @@
         const safeTitle = product.title.replace(/"/g, '&quot;');
 
         const cardHTML = `
-          <div class="product-card" data-variant-id="${variantId}" data-cat="${entry.cat}" data-title="${safeTitle.toLowerCase()}" onclick="toggleProduct(this, '${variantId}')">
+          <div class="product-card" data-variant-id="${variantId}" data-handle="${product.handle}" data-cat="${entry.cat}" data-title="${safeTitle.toLowerCase()}" onclick="toggleProduct(this, '${variantId}')">
             <div class="check-icon">✓</div>
             <div class="product-img-wrap">
               ${imgUrl
@@ -295,6 +306,89 @@
         const matchText = !q || (card.dataset.title || '').includes(q);
         card.style.display = (matchCat && matchText) ? '' : 'none';
       });
+    };
+
+    window.clearSelection = function() {
+      selectedVariants.clear();
+      document.querySelectorAll('.product-card').forEach(card => {
+        card.classList.remove('selected');
+        const btn = card.querySelector('.btn-select');
+        if (btn) btn.textContent = 'Select';
+      });
+      updateUI();
+    };
+
+    const PRESETS = {
+      bestsellers: {
+        handles: [
+          'the-body-keeps-the-score-brain-mind-and-body-in-the-healing-of-trauma',
+          'the-self-led-internal-family-systems-workbook-learn-ifs-skills-to-understand-and-love-all-your-parts',
+          'dbt-skills-training-handouts-and-worksheets-revised-edition-spiral-bound-paperback-by-marsha-m-linehan-author',
+          'the-cbt-flip-chart-an-evidence-based-psychoeducational-tool-for-anxiety',
+          'anchored-how-to-befriend-your-nervous-system-using-polyvagal-theory',
+          'attachment-focused-emdr-healing-relational-trauma',
+          'waking-the-tiger-healing-trauma',
+          'transcending-trauma-healing-complex-ptsd-with-internal-family-systems'
+        ],
+        cats: ['emdr', 'ifs', 'dbt', 'somatic']
+      },
+      trauma: {
+        handles: [
+          'the-practical-guide-for-healing-developmental-trauma',
+          'attachment-focused-emdr-healing-relational-trauma',
+          'transcending-trauma-healing-complex-ptsd-with-internal-family-systems',
+          'the-body-keeps-the-score-brain-mind-and-body-in-the-healing-of-trauma',
+          'waking-the-tiger-healing-trauma',
+          'anchored-how-to-befriend-your-nervous-system-using-polyvagal-theory',
+          'the-somatic-therapy-handbook-a-transformative-guide-to-trauma-recovery-anxiety-relief-nervous-system-regulation-and-releasing-emotional-blockages-body-soul-mind-body-trauma-recovery',
+          'the-self-led-internal-family-systems-workbook-learn-ifs-skills-to-understand-and-love-all-your-parts'
+        ],
+        cats: ['emdr', 'somatic', 'ifs']
+      },
+      dbt: {
+        handles: [
+          'dbt-skills-training-handouts-and-worksheets-revised-edition-spiral-bound-paperback-by-marsha-m-linehan-author',
+          'the-neurodivergent-friendly-workbook-of-dbt-skills',
+          'the-cbt-flip-chart-an-evidence-based-psychoeducational-tool-for-anxiety',
+          'superhero-therapy-for-anxiety-and-trauma',
+          'motivational-interviewing-in-health-care-helping-patients-change-behavior-applications-of-motivational-interviewing-series'
+        ],
+        cats: ['dbt', 'clinical']
+      }
+    };
+
+    window.applyPreset = function(presetKey) {
+      const preset = PRESETS[presetKey];
+      const allCards = Array.from(document.querySelectorAll('.product-card'));
+      if (!preset || !allCards.length) return;
+
+      clearSelection();
+
+      const pickCard = card => {
+        if (!card || selectedVariants.size >= MAX_SELECTIONS) return;
+        const vid = card.dataset.variantId;
+        if (!vid || selectedVariants.has(vid)) return;
+        selectedVariants.add(vid);
+        card.classList.add('selected');
+        const btn = card.querySelector('.btn-select');
+        if (btn) btn.textContent = 'Selected';
+      };
+
+      preset.handles.forEach(handle => {
+        pickCard(allCards.find(c => c.dataset.handle === handle));
+      });
+
+      if (selectedVariants.size < MAX_SELECTIONS) {
+        allCards
+          .filter(c => preset.cats.includes(c.dataset.cat))
+          .forEach(pickCard);
+      }
+
+      if (selectedVariants.size < MAX_SELECTIONS) {
+        allCards.forEach(pickCard);
+      }
+
+      updateUI();
     };
 
     window.toggleProduct = function(cardElement, variantId) {
@@ -359,7 +453,10 @@
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({ items: items })
         }))
-        .then(res => res.json())
+        .then(res => {
+          if (!res.ok) throw new Error('Cart add failed');
+          return res.json();
+        })
         .then(() => { window.location.href = '/checkout'; })
         .catch(err => {
           console.error(err);
