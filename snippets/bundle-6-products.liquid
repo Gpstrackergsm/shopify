@@ -628,7 +628,7 @@
       '{{ v7.id }}', '{{ v8.id }}'
     ];
     if (variants.some(v => !v || v === '')) {
-      alert('Bundle error. Please try again.');
+      psyBundleMissing(variants, ['cognitive-behavioural-therapy-workbook-for-dummies', 'the-cbt-flip-chart-an-evidence-based-psychoeducational-tool-for-anxiety', 'emdr-and-attachment-focused-trauma-therapy-for-adults-reclaiming-authentic-self-and-healthy-attachments', 'attachment-focused-emdr-healing-relational-trauma', 'the-making-of-a-therapist-a-practical-guide-for-the-inner-journey-norton-series-on-interpersonal-neurobiology', 'master-your-emotions-develop-emotional-intelligence-and-discover-the-essential-rules-of-when-and-how-to-control-your-feelings', 'evidence-based-counselling-psychotherapy-for-the-21st-century-practitioner', 'dbt-skills-training-handouts-and-worksheets-revised-edition-spiral-bound-paperback-by-marsha-m-linehan-author']);
       return;
     }
     document.querySelectorAll('.tb-btn-primary').forEach(b => {
@@ -654,3 +654,4 @@
       });
   }
 </script>
+{% render 'bundle-missing-book' %}

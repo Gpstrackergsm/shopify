@@ -398,7 +398,7 @@
       '{{ v4.id }}','{{ v5.id }}','{{ v6.id }}',
       '{{ v7.id }}','{{ v8.id }}'
     ];
-    if (variants.some(v => !v || v === '')) { alert('Bundle error. Please try again.'); return; }
+    if (variants.some(v => !v || v === '')) { psyBundleMissing(variants, ['permission-to-feel-the-power-of-emotional-intelligence-to-achieve-well-being-and-success', 'the-anger-workbook-for-women-how-to-keep-your-anger-from-undermining-your-self-esteem-your-emotional-balance-and-your-relationships', 'anger-management-workbook-for-men-take-control-of-your-anger-and-master-your-emotions', 'dialectical-behavior-therapy-workbook', 'the-dialectical-behavior-therapy-skills-workbook-for-anger-using-dbt-mindfulness-and-emotion-regulation-skills-to-manage-anger-new-harbinger-self-help-workbooks', 'dont-let-your-emotions-run-your-life-how-dialectical-behavior-therapy-can-put-you-in-control', 'master-your-emotions-develop-emotional-intelligence-and-discover-the-essential-rules-of-when-and-how-to-control-your-feelings', 'dbt-skills-training-handouts-and-worksheets-revised-edition-spiral-bound-paperback-by-marsha-m-linehan-author']); return; }
     document.querySelectorAll('.aem-btn-primary').forEach(b => { b.textContent = 'Processing…'; b.disabled = true; });
     fetch('/cart/clear.js', { method: 'POST' })
       .then(() => fetch('/cart/add.js', {
@@ -415,3 +415,4 @@
       });
   }
 </script>
+{% render 'bundle-missing-book' %}

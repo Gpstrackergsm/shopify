@@ -628,7 +628,7 @@
       '{{ v7.id }}', '{{ v8.id }}'
     ];
     if (variants.some(v => !v || v === '')) {
-      alert('Bundle error. Please try again.');
+      psyBundleMissing(variants, ['the-somatic-therapy-handbook-a-transformative-guide-to-trauma-recovery-anxiety-relief-nervous-system-regulation-and-releasing-emotional-blockages-body-soul-mind-body-trauma-recovery', 'parts-work-an-illustrated-guide-to-your-inner-life-by-tom-holmes', 'transcending-trauma-healing-complex-ptsd-with-internal-family-systems', 'the-self-led-internal-family-systems-workbook-learn-ifs-skills-to-understand-and-love-all-your-parts', 'the-anger-workbook-for-women-how-to-keep-your-anger-from-undermining-your-self-esteem-your-emotional-balance-and-your-relationships', 'radical-acceptance-embracing-your-life-with-the-heart-of-a-buddha', 'somatic-internal-family-systems-therapy-awareness-breath-resonance-movement-and-touch-in-practice-endorsed-by-top-experts-in-therapeutic-healing-modalities', 'waking-the-tiger-healing-trauma']);
       return;
     }
     document.querySelectorAll('.sb-btn-primary').forEach(b => {
@@ -654,3 +654,4 @@
       });
   }
 </script>
+{% render 'bundle-missing-book' %}

@@ -415,7 +415,7 @@
       '{{ v1.id }}','{{ v2.id }}','{{ v3.id }}',
       '{{ v4.id }}','{{ v5.id }}','{{ v6.id }}','{{ v7.id }}','{{ v8.id }}'
     ];
-    if (variants.some(v => !v || v === '')) { alert('Bundle error. Please try again.'); return; }
+    if (variants.some(v => !v || v === '')) { psyBundleMissing(variants, ['the-neurodivergent-friendly-workbook-of-dbt-skills', 'transcending-trauma-healing-complex-ptsd-with-internal-family-systems', 'permission-to-feel-the-power-of-emotional-intelligence-to-achieve-well-being-and-success', 'what-my-bones-know-a-memoir-of-healing-from-complex-trauma', 'the-self-led-internal-family-systems-workbook-learn-ifs-skills-to-understand-and-love-all-your-parts', 'quieting-the-storm-within-an-illustrated-introduction-to-your-parts-through-internal-family-systems-and-beyond', 'the-body-keeps-the-score-brain-mind-and-body-in-the-healing-of-trauma', 'anchored-how-to-befriend-your-nervous-system-using-polyvagal-theory']); return; }
     document.querySelectorAll('.ltb-btn-primary').forEach(b => { b.textContent = 'Processing\u2026'; b.disabled = true; });
     fetch('/cart/clear.js', { method: 'POST' })
       .then(() => fetch('/cart/add.js', {
@@ -432,3 +432,4 @@
       });
   }
 </script>
+{% render 'bundle-missing-book' %}

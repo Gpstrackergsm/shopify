@@ -386,7 +386,7 @@
       '{{ v4.id }}', '{{ v5.id }}', '{{ v6.id }}',
       '{{ v7.id }}', '{{ v8.id }}'
     ];
-    if (variants.some(v => !v || v === '')) { alert('Bundle error. Please try again.'); return; }
+    if (variants.some(v => !v || v === '')) { psyBundleMissing(variants, [{{ handle1 | json }}, {{ handle2 | json }}, {{ handle3 | json }}, {{ handle4 | json }}, {{ handle5 | json }}, {{ handle6 | json }}, {{ handle7 | json }}, {{ handle8 | json }}]); return; }
     document.querySelectorAll('.{{ x }}-btn-primary').forEach(b => { b.textContent = 'Processing…'; b.disabled = true; });
     const items = variants.map(id => ({ id: parseInt(id), quantity: 1 }));
     fetch('/cart/clear.js', { method: 'POST' })
@@ -404,3 +404,4 @@
       });
   }
 </script>
+{% render 'bundle-missing-book' %}

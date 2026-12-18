@@ -373,7 +373,7 @@
       '{{ v1.id }}','{{ v2.id }}','{{ v3.id }}',
       '{{ v4.id }}','{{ v5.id }}','{{ v6.id }}','{{ v7.id }}','{{ v8.id }}'
     ];
-    if (variants.some(v => !v || v === '')) { alert('Bundle error. Please try again.'); return; }
+    if (variants.some(v => !v || v === '')) { psyBundleMissing(variants, ['the-somatic-therapy-handbook-a-transformative-guide-to-trauma-recovery-anxiety-relief-nervous-system-regulation-and-releasing-emotional-blockages-body-soul-mind-body-trauma-recovery', 'anchored-how-to-befriend-your-nervous-system-using-polyvagal-theory', 'transcending-trauma-healing-complex-ptsd-with-internal-family-systems', 'radical-acceptance-embracing-your-life-with-the-heart-of-a-buddha', 'parts-work-an-illustrated-guide-to-your-inner-life-by-tom-holmes', 'the-self-led-internal-family-systems-workbook-learn-ifs-skills-to-understand-and-love-all-your-parts', 'waking-the-tiger-healing-trauma', 'daily-vagus-nerve-exercise-train-your-nervous-system-to-reduce-anxiety-improve-health-and-restore-mind-body-balance']); return; }
     document.querySelectorAll('.unb-btn-primary').forEach(b => { b.textContent = 'Processing…'; b.disabled = true; });
     fetch('/cart/clear.js', { method: 'POST' })
       .then(() => fetch('/cart/add.js', {
@@ -390,3 +390,4 @@
       });
   }
 </script>
+{% render 'bundle-missing-book' %}

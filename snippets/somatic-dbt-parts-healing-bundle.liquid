@@ -440,7 +440,7 @@
       '{{ v1.id }}','{{ v2.id }}','{{ v3.id }}',
       '{{ v4.id }}','{{ v5.id }}','{{ v6.id }}','{{ v7.id }}','{{ v8.id }}'
     ];
-    if (variants.some(v => !v || v === '')) { alert('Bundle error. Please try again.'); return; }
+    if (variants.some(v => !v || v === '')) { psyBundleMissing(variants, ['embracing-our-fragmented-selves-a-workbook-for-trauma-survivors-and-therapists', 'dialectical-behavior-therapy-workbook', 'essential-art-therapy-exercises-effective-techniques-to-manage-anxiety-depression-and-ptsd', 'dont-let-your-emotions-run-your-life-how-dialectical-behavior-therapy-can-put-you-in-control', 'somatic-internal-family-systems-therapy-awareness-breath-resonance-movement-and-touch-in-practice-endorsed-by-top-experts-in-therapeutic-healing-modalities', 'the-neurodivergent-friendly-workbook-of-dbt-skills', 'dbt-skills-training-handouts-and-worksheets-revised-edition-spiral-bound-paperback-by-marsha-m-linehan-author', 'anchored-how-to-befriend-your-nervous-system-using-polyvagal-theory']); return; }
     document.querySelectorAll('.sdbp-btn-primary').forEach(b => { b.textContent = 'Processing…'; b.disabled = true; });
     fetch('/cart/clear.js', { method: 'POST' })
       .then(() => fetch('/cart/add.js', {
@@ -457,3 +457,4 @@
       });
   }
 </script>
+{% render 'bundle-missing-book' %}
