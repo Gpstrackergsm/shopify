@@ -1,115 +1,127 @@
-{% if cart.item_count == 0 %}
-  <section class="cart-redirect">
-    <div class="cart-redirect-content">
-      <h1>Your cart is empty</h1>
-      <p>Add your favourite resources to move straight into checkout.</p>
-      <a class="button button-primary" href="/">Browse the catalog</a>
-    </div>
-  </section>
-{% elsif cart.item_count == 1 %}
-  <section class="cart-limit cart-review">
-    <div class="cart-limit-content">
-      <h1>Review your order</h1>
-      <p>Update the quantity below or continue to secure checkout.</p>
-      <ul class="cart-limit-items">
-        {% for item in cart.items %}
-          <li class="cart-limit-item">
-            <div class="cart-limit-item-details">
-              <h2>{{ item.product.title | escape }}</h2>
-              <p>{{ item.variant.title | escape }}</p>
-              <div class="cart-limit-item-quantity">
-                <span class="cart-limit-item-quantity-label">Quantity</span>
-                <div class="cart-limit-item-quantity-controls">
-                  <form method="post" action="{{ routes.cart_change_url }}" class="cart-limit-quantity-form">
-                    <input type="hidden" name="line" value="{{ forloop.index }}">
-                    <input type="hidden" name="quantity" value="{{ item.quantity | minus: 1 }}">
-                    <button type="submit" class="cart-limit-quantity-button" aria-label="Decrease quantity for {{ item.product.title | escape }}">
-                      <span aria-hidden="true">&minus;</span>
-                    </button>
-                  </form>
-                  <span class="cart-limit-item-quantity-value" aria-live="polite">{{ item.quantity }}</span>
-                  <form method="post" action="{{ routes.cart_change_url }}" class="cart-limit-quantity-form">
-                    <input type="hidden" name="line" value="{{ forloop.index }}">
-                    <input type="hidden" name="quantity" value="{{ item.quantity | plus: 1 }}">
-                    <button type="submit" class="cart-limit-quantity-button" aria-label="Increase quantity for {{ item.product.title | escape }}">
-                      <span aria-hidden="true">+</span>
-                    </button>
-                  </form>
-                  <form method="post" action="{{ routes.cart_change_url }}" class="cart-limit-quantity-form">
+<style>
+  .cart-page { background: var(--psy-paper); padding: 48px 20px 96px; min-height: 60vh; }
+  .cart-page__inner { max-width: 1040px; margin: 0 auto; }
+  .cart-page h1 { font-family: var(--font-serif); color: var(--psy-ink); font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 700; margin: 0 0 6px; }
+  .cart-page__lead { color: var(--psy-muted); margin: 0 0 32px; }
+  .cart-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 32px; align-items: start; }
+  @media (max-width: 860px) { .cart-grid { grid-template-columns: 1fr; } }
+
+  .cart-lines { list-style: none; margin: 0; padding: 0; background: #fff; border: 1px solid var(--psy-border); border-radius: 18px; }
+  .cart-line { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 18px; padding: 20px; align-items: center; }
+  .cart-line + .cart-line { border-top: 1px solid var(--psy-border); }
+  .cart-line__img { width: 72px; aspect-ratio: 2 / 3; border-radius: 6px; overflow: hidden; background: var(--psy-surface); display: block; }
+  .cart-line__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cart-line__title { color: var(--psy-ink); font-weight: 700; text-decoration: none; line-height: 1.35; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .cart-line__title:hover { color: var(--psy-primary); }
+  .cart-line__variant { color: var(--psy-muted); font-size: 0.85rem; margin: 2px 0 0; }
+  .cart-line__discount { color: var(--psy-success); font-size: 0.82rem; font-weight: 700; margin: 4px 0 0; }
+  .cart-line__controls { display: flex; align-items: center; gap: 14px; margin-top: 10px; flex-wrap: wrap; }
+  .qty { display: inline-flex; align-items: center; border: 1px solid var(--psy-border-2); border-radius: 999px; }
+  .qty form { margin: 0; }
+  .qty button { width: 34px; height: 34px; border: 0; background: transparent; color: var(--psy-ink); font-size: 1.1rem; font-weight: 700; cursor: pointer; border-radius: 50%; }
+  .qty button:hover { background: var(--psy-surface); }
+  .qty span { min-width: 26px; text-align: center; font-weight: 700; }
+  .cart-line__remove { border: 0; background: none; padding: 0; color: var(--psy-muted); font: inherit; font-size: 0.85rem; text-decoration: underline; cursor: pointer; }
+  .cart-line__remove:hover { color: #b42318; }
+  .cart-line__price { text-align: right; font-weight: 800; color: var(--psy-ink); white-space: nowrap; }
+  .cart-line__price s { display: block; color: var(--psy-muted-2); font-weight: 400; font-size: 0.85rem; }
+
+  .cart-summary { background: #fff; border: 1px solid var(--psy-border); border-radius: 18px; padding: 24px; position: sticky; top: 88px; }
+  .cart-summary__row { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 10px; color: var(--psy-text-2); }
+  .cart-summary__row--discount { color: var(--psy-success); font-weight: 700; }
+  .cart-summary__row--total { border-top: 1px solid var(--psy-border); padding-top: 14px; margin-top: 6px; color: var(--psy-ink); font-size: 1.2rem; font-weight: 800; }
+  .cart-summary__note { color: var(--psy-muted); font-size: 0.85rem; margin: 6px 0 18px; }
+  .cart-summary__checkout { display: block; width: 100%; padding: 16px; border: 0; border-radius: 999px; background: var(--psy-accent); color: var(--psy-ink); font: inherit; font-size: 1.05rem; font-weight: 800; cursor: pointer; }
+  .cart-summary__checkout:hover { background: var(--psy-accent-hi); }
+  .cart-summary__continue { display: block; text-align: center; margin-top: 14px; color: var(--psy-primary); font-weight: 700; font-size: 0.92rem; }
+  .cart-bundle { margin-top: 16px; padding: 16px 18px; border-radius: 14px; background: var(--psy-accent-soft); border: 1px solid var(--psy-accent-line); color: var(--psy-accent-text); font-size: 0.9rem; }
+  .cart-bundle a { color: var(--psy-ink); font-weight: 800; }
+
+  .cart-empty { text-align: center; background: #fff; border: 1px solid var(--psy-border); border-radius: 20px; padding: 56px 24px; max-width: 620px; margin: 0 auto; }
+  .cart-empty p { color: var(--psy-muted); margin: 0 0 24px; }
+  .cart-empty__actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .cart-empty__actions a { padding: 14px 24px; border-radius: 999px; text-decoration: none; font-weight: 800; }
+  .cart-empty__primary { background: var(--psy-accent); color: var(--psy-ink); }
+  .cart-empty__secondary { border: 1.5px solid var(--psy-ink); color: var(--psy-ink); }
+</style>
+
+<section class="cart-page">
+  <div class="cart-page__inner">
+    {% if cart.item_count == 0 %}
+      <div class="cart-empty">
+        <h1>Your cart is empty</h1>
+        <p>Pick any 8 psychology and therapy books for $29, or browse the full library.</p>
+        <div class="cart-empty__actions">
+          <a class="cart-empty__primary" href="/pages/build-a-bundle">Build a bundle</a>
+          <a class="cart-empty__secondary" href="{{ routes.all_products_collection_url }}">Browse all books</a>
+        </div>
+      </div>
+    {% else %}
+      <h1>Your cart</h1>
+      <p class="cart-page__lead">{{ cart.item_count }} {% if cart.item_count == 1 %}book{% else %}books{% endif %} &middot; Digital downloads, delivered by email right after purchase.</p>
+
+      <div class="cart-grid">
+        <ul class="cart-lines">
+          {% for item in cart.items %}
+            <li class="cart-line">
+              <a class="cart-line__img" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+                {% if item.image %}
+                  <img src="{{ item.image | image_url: width: 160 }}" alt="" width="72" height="108" loading="lazy">
+                {% endif %}
+              </a>
+              <div>
+                <a class="cart-line__title" href="{{ item.url }}">{{ item.product.title | escape }}</a>
+                {% unless item.product.has_only_default_variant %}
+                  <p class="cart-line__variant">{{ item.variant.title | escape }}</p>
+                {% endunless %}
+                {% for allocation in item.line_level_discount_allocations %}
+                  <p class="cart-line__discount">{{ allocation.discount_application.title | escape }} (&minus;{{ allocation.amount | money }})</p>
+                {% endfor %}
+                <div class="cart-line__controls">
+                  <div class="qty">
+                    <form method="post" action="{{ routes.cart_change_url }}">
+                      <input type="hidden" name="line" value="{{ forloop.index }}">
+                      <input type="hidden" name="quantity" value="{{ item.quantity | minus: 1 }}">
+                      <button type="submit" aria-label="Decrease quantity of {{ item.product.title | escape }}">&minus;</button>
+                    </form>
+                    <span aria-live="polite">{{ item.quantity }}</span>
+                    <form method="post" action="{{ routes.cart_change_url }}">
+                      <input type="hidden" name="line" value="{{ forloop.index }}">
+                      <input type="hidden" name="quantity" value="{{ item.quantity | plus: 1 }}">
+                      <button type="submit" aria-label="Increase quantity of {{ item.product.title | escape }}">+</button>
+                    </form>
+                  </div>
+                  <form method="post" action="{{ routes.cart_change_url }}">
                     <input type="hidden" name="line" value="{{ forloop.index }}">
                     <input type="hidden" name="quantity" value="0">
-                    <button type="submit" class="cart-limit-remove-button" aria-label="Remove {{ item.product.title | escape }} from your cart">Remove</button>
+                    <button type="submit" class="cart-line__remove" aria-label="Remove {{ item.product.title | escape }} from your cart">Remove</button>
                   </form>
                 </div>
-                <form method="post" action="{{ routes.cart_change_url }}" class="cart-limit-remove-form">
-                  <input type="hidden" name="line" value="{{ forloop.index }}">
-                  <input type="hidden" name="quantity" value="0">
-                  <button type="submit" class="cart-limit-remove-button" aria-label="Remove {{ item.product.title | escape }} from cart">Remove</button>
-                </form>
               </div>
-            </div>
-          </li>
-        {% endfor %}
-      </ul>
-      <div class="cart-review-actions">
-        <a class="button button-secondary" href="/">Continue shopping</a>
-        <form method="post" action="{{ routes.checkout_url }}" class="cart-review-checkout">
-          <button type="submit" name="checkout" class="button button-primary">Continue to checkout</button>
-        </form>
-      </div>
-    </div>
-  </section>
-{% else %}
-  <section class="cart-limit cart-review">
-    <div class="cart-limit-content">
-      <h1>Review your order</h1>
-      <p>Update the quantities below or continue to secure checkout.</p>
-      <ul class="cart-limit-items">
-        {% for item in cart.items %}
-          <li class="cart-limit-item">
-            <div class="cart-limit-item-details">
-              <h2>{{ item.product.title | escape }}</h2>
-              <p>{{ item.variant.title | escape }}</p>
-              <div class="cart-limit-item-quantity">
-                <span class="cart-limit-item-quantity-label">Quantity</span>
-                <div class="cart-limit-item-quantity-controls">
-                  <form method="post" action="{{ routes.cart_change_url }}" class="cart-limit-quantity-form">
-                    <input type="hidden" name="line" value="{{ forloop.index }}">
-                    <input type="hidden" name="quantity" value="{{ item.quantity | minus: 1 }}">
-                    <button type="submit" class="cart-limit-quantity-button" aria-label="Decrease quantity for {{ item.product.title | escape }}">
-                      <span aria-hidden="true">&minus;</span>
-                    </button>
-                  </form>
-                  <span class="cart-limit-item-quantity-value" aria-live="polite">{{ item.quantity }}</span>
-                  <form method="post" action="{{ routes.cart_change_url }}" class="cart-limit-quantity-form">
-                    <input type="hidden" name="line" value="{{ forloop.index }}">
-                    <input type="hidden" name="quantity" value="{{ item.quantity | plus: 1 }}">
-                    <button type="submit" class="cart-limit-quantity-button" aria-label="Increase quantity for {{ item.product.title | escape }}">
-                      <span aria-hidden="true">+</span>
-                    </button>
-                  </form>
-                  <form method="post" action="{{ routes.cart_change_url }}" class="cart-limit-quantity-form">
-                    <input type="hidden" name="line" value="{{ forloop.index }}">
-                    <input type="hidden" name="quantity" value="0">
-                    <button type="submit" class="cart-limit-remove-button" aria-label="Remove {{ item.product.title | escape }} from your cart">Remove</button>
-                  </form>
-                </div>
-                <form method="post" action="{{ routes.cart_change_url }}" class="cart-limit-remove-form">
-                  <input type="hidden" name="line" value="{{ forloop.index }}">
-                  <input type="hidden" name="quantity" value="0">
-                  <button type="submit" class="cart-limit-remove-button" aria-label="Remove {{ item.product.title | escape }} from cart">Remove</button>
-                </form>
+              <div class="cart-line__price">
+                {% if item.original_line_price > item.final_line_price %}<s>{{ item.original_line_price | money }}</s>{% endif %}
+                {{ item.final_line_price | money }}
               </div>
-            </div>
-          </li>
-        {% endfor %}
-      </ul>
-      <div class="cart-review-actions">
-        <a class="button button-secondary" href="/">Continue shopping</a>
-        <form method="post" action="{{ routes.checkout_url }}" class="cart-review-checkout">
-          <button type="submit" name="checkout" class="button button-primary">Continue to checkout</button>
-        </form>
+            </li>
+          {% endfor %}
+        </ul>
+
+        <aside class="cart-summary" aria-label="Order summary">
+          <p class="cart-summary__row"><span>Subtotal</span><span>{{ cart.items_subtotal_price | money }}</span></p>
+          {% for discount in cart.cart_level_discount_applications %}
+            <p class="cart-summary__row cart-summary__row--discount"><span>{{ discount.title | escape }}</span><span>&minus;{{ discount.total_allocated_amount | money }}</span></p>
+          {% endfor %}
+          <p class="cart-summary__row cart-summary__row--total"><span>Total</span><span>{{ cart.total_price | money }}</span></p>
+          <p class="cart-summary__note">Taxes and any bundle discounts are confirmed at checkout.</p>
+          <form method="post" action="{{ routes.cart_url }}">
+            <button type="submit" name="checkout" class="cart-summary__checkout">Checkout securely</button>
+          </form>
+          <a class="cart-summary__continue" href="{{ routes.all_products_collection_url }}">Continue shopping</a>
+          <div class="cart-bundle">
+            <strong>Build your library:</strong> pick any 8 books for $29. <a href="/pages/build-a-bundle">Build a bundle</a>
+          </div>
+        </aside>
       </div>
-    </div>
-  </section>
-{% endif %}
+    {% endif %}
+  </div>
+</section>
