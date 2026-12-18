@@ -1875,3 +1875,53 @@ body.template-index {
 .cart-redirect-content, .cart-limit-content { border: 1px solid var(--psy-border); border-radius: 20px; }
 .cart-redirect-content h1, .cart-limit-content h1 { font-family: var(--font-serif); font-weight: 700; color: var(--psy-ink); }
 .cart-limit-item { background: var(--psy-paper); border: 1px solid var(--psy-border); box-shadow: none; border-radius: 16px; }
+
+/* ============================================================
+   ACCESSIBILITY & FOOTER SIGNUP
+   ============================================================ */
+.skip-link {
+  position: absolute; left: 12px; top: -60px; z-index: 1000;
+  background: var(--psy-ink); color: #fff; padding: 10px 16px; border-radius: 8px;
+  font-weight: 700; text-decoration: none; transition: top 0.15s ease;
+}
+.skip-link:focus { top: 12px; outline: 3px solid var(--psy-accent); outline-offset: 2px; }
+#MainContent:focus { outline: none; }
+
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible,
+textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid var(--psy-accent); outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+.footer-signup { border-bottom: 1px solid rgba(250, 246, 239, 0.12); }
+.footer-signup__inner {
+  max-width: 1240px; margin: 0 auto; padding: 36px 24px;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 24px 48px; align-items: center;
+}
+.footer-signup__text h2 { margin: 0 0 6px; color: #fff; font-size: 1.35rem; }
+.footer-signup__text p { margin: 0; color: rgba(250, 246, 239, 0.75); font-size: 0.95rem; line-height: 1.5; }
+.footer-signup__row { display: flex; gap: 10px; }
+.footer-signup__input {
+  flex: 1; min-width: 0; padding: 13px 16px; border-radius: 10px; font-size: 1rem;
+  border: 1px solid rgba(250, 246, 239, 0.25); background: rgba(250, 246, 239, 0.06); color: #fff;
+}
+.footer-signup__input::placeholder { color: rgba(250, 246, 239, 0.55); }
+.footer-signup__button {
+  padding: 13px 22px; border: 0; border-radius: 10px; cursor: pointer; font-weight: 800; font-size: 1rem;
+  background: var(--psy-accent); color: var(--psy-ink);
+}
+.footer-signup__button:hover { background: var(--psy-accent-hi); }
+.footer-signup__consent { margin: 10px 0 0; font-size: 0.8rem; color: rgba(250, 246, 239, 0.6); line-height: 1.5; }
+.footer-signup__consent a { color: rgba(250, 246, 239, 0.85); text-decoration: underline; }
+.footer-signup__note { margin: 0; color: #fff; font-weight: 600; }
+.footer-signup__note--error { margin-top: 10px; color: #ffb4a8; }
+.footer-care-note { grid-column: 1 / -1; margin-top: 0; font-size: 0.82rem; opacity: 0.7; line-height: 1.5; }
+@media (max-width: 760px) {
+  .footer-signup__inner { grid-template-columns: 1fr; padding: 28px 20px; }
+}
+@media (max-width: 420px) {
+  .footer-signup__row { flex-direction: column; }
+}

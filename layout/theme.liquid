@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{ request.locale.iso_code | default: 'en' }}">
   <head>
     {% render 'site-tracking' %}
     <meta charset="utf-8">
@@ -38,6 +38,7 @@
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M2H2S2ZK"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
+    <a class="skip-link" href="#MainContent">Skip to content</a>
     <!-- ── Announcement Bar ── -->
     <div class="announce-bar" role="complementary" aria-label="Store offer">
       <p class="announce-bar__text">
@@ -169,14 +170,39 @@
         .header-navigation { flex: 0 0 auto; margin-left: auto; }
       }
     </style>
-    <main class="site-main{% if template.name == 'index' or template == 'index' %} site-main--full-bleed{% endif %}" role="main">
+    <main class="site-main{% if template.name == 'index' or template == 'index' %} site-main--full-bleed{% endif %}" id="MainContent" tabindex="-1" role="main">
       {{ content_for_layout }}
     </main>
     <footer class="site-footer" role="contentinfo">
+      <section class="footer-signup" aria-labelledby="FooterSignupTitle">
+        <div class="footer-signup__inner">
+          <div class="footer-signup__text">
+            <h2 id="FooterSignupTitle">Stay in touch</h2>
+            <p>Occasional news about new titles from {{ shop.name | escape }}. Unsubscribe in one click at any time.</p>
+          </div>
+          {%- form 'customer', id: 'FooterSignup', class: 'footer-signup__form' -%}
+            <input type="hidden" name="contact[tags]" value="newsletter, footer-signup">
+            {%- if form.posted_successfully? -%}
+              <p class="footer-signup__note" role="status">Thanks, you're signed up. If we sent a confirmation email, please click the link in it.</p>
+            {%- else -%}
+              <div class="footer-signup__row">
+                <label for="FooterSignupEmail" class="visually-hidden">Email address</label>
+                <input id="FooterSignupEmail" class="footer-signup__input" type="email" name="contact[email]" required autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="Your email address">
+                <button class="footer-signup__button" type="submit">Sign up</button>
+              </div>
+              {%- if form.errors -%}
+                <p class="footer-signup__note footer-signup__note--error" role="alert">{{ form.errors | default_errors }}</p>
+              {%- endif -%}
+              <p class="footer-signup__consent">By signing up you agree to receive marketing emails from {{ shop.name | escape }}. We never share your address. Read our <a href="/policies/privacy-policy">privacy policy</a>.</p>
+            {%- endif -%}
+          {%- endform -%}
+        </div>
+      </section>
       <div class="footer-inner">
         <div class="footer-brand">
           <span class="brand-mark brand-mark--footer" aria-hidden="true">&Psi;</span>
           <p>Psychology, therapy and self-help books for clinicians and readers. Pick any 8 books for $29.</p>
+          <p class="footer-care-note">Our books are for learning and self-help. They don't replace care from a qualified professional. If you're in crisis, contact your local emergency number.</p>
         </div>
         <div class="footer-links">
           <h3>Shop</h3>
