@@ -1,0 +1,35 @@
+{% comment %}
+  Site-wide tracking scripts: OpenAI pixel, Google AdSense, Google Analytics
+  (gtag) and Google Tag Manager. Rendered at the top of <head> by every
+  layout (layout/theme.liquid, layout/landing.liquid) and by the full-page
+  landing templates, so all pages are tracked the same way.
+  The matching Tag Manager <noscript> fallback sits right after <body>.
+{% endcomment %}
+<!-- OpenAI Pixel -->
+<script>
+  !function(w, d, s, u) {if (w.oaiq) return;var q = function() {q.q.push(arguments);};q.q = [];w.oaiq = q;var j = d.createElement(s);j.async = 1;j.src = u;var f = d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j, f);}(window, document, "script", "https://bzrcdn.openai.com/sdk/oaiq.min.js");
+  oaiq("init", {
+    pixelId: "6HZywp7FyfGgCQppQAmphJ",
+    debug: false
+  });
+</script>
+<!-- End OpenAI Pixel -->
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6659437008463310" crossorigin="anonymous"></script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GRKJWGBWMK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-GRKJWGBWMK');
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-M2H2S2ZK');</script>
+<!-- End Google Tag Manager -->

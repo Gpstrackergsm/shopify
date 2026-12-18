@@ -1,0 +1,34 @@
+<!doctype html>
+{% comment %}
+  Full-screen landing layout: no store header, footer or announcement bar,
+  so the page's own design fills the screen. Unlike {% layout none %}, it
+  still loads Shopify's scripts (content_for_header / content_for_footer:
+  Shopify analytics, apps such as Privy and PushOwl, and the Facebook &
+  Instagram app pixel) and the site-wide tracking, so visits and sales from
+  these pages are recorded.
+
+  Use it in a template with {% layout 'landing' %}.
+{% endcomment %}
+<html lang="{{ request.locale.iso_code | default: 'en' }}">
+  <head>
+    {% render 'site-tracking' %}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{{ page_title | escape }}</title>
+    {% if page_description != blank %}
+      <meta name="description" content="{{ page_description | escape }}">
+    {% endif %}
+    <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="icon" href="{{ 'favicon.svg' | asset_url }}" type="image/svg+xml">
+    {{ content_for_header }}
+    {% render 'facebook-pixel-fix' %}
+  </head>
+  <body class="template-{{ template | replace: '.', '-' }}{% if template.suffix %} template-suffix-{{ template.suffix | handleize }}{% endif %}">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M2H2S2ZK"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    {{ content_for_layout }}
+    {{ content_for_footer }}
+  </body>
+</html>

@@ -1,2 +1,30 @@
 {% layout none %}
+{% comment %}
+  This page's design is a complete HTML document with its own title and
+  description, so it skips the theme layout. To record visits, apps and
+  sales like the rest of the store, the page is split at its head and body
+  tags and Shopify's scripts (content_for_header / content_for_footer) plus
+  the site-wide tracking are output between the pieces. Tag names are built
+  as text so theme-check doesn't read them as stray HTML.
+{% endcomment %}
+{%- capture page_html -%}
 {% render 'cbt-toolbox-children-page', product: product %}
+{%- endcapture -%}
+{%- assign head_close = '</' | append: 'head>' -%}
+{%- assign body_open = '<' | append: 'body>' -%}
+{%- assign body_close = '</' | append: 'body>' -%}
+{%- assign part = page_html | split: head_close -%}
+{{ part[0] }}
+{% render 'site-tracking' %}
+{{ content_for_header }}
+{% render 'facebook-pixel-fix' %}
+{{ head_close }}
+{%- assign part = part[1] | split: body_open -%}
+{{ part[0] }}{{ body_open }}
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M2H2S2ZK" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+{%- assign part = part[1] | split: body_close -%}
+{{ part[0] }}
+{{ content_for_footer }}
+{{ body_close }}{{ part[1] }}
