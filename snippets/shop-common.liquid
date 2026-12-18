@@ -179,14 +179,6 @@
     text-decoration: none;
   }
   .book-card__title:hover { color: #4f46e5; }
-  .book-card__stars {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    margin-bottom: 12px;
-  }
-  .book-card__stars .stars { color: #f59e0b; font-size: 0.8rem; }
-  .book-card__stars .count { font-size: 0.73rem; color: #94a3b8; }
   .book-card__price {
     font-size: 1.1rem;
     font-weight: 900;
@@ -196,24 +188,6 @@
   }
   .book-card__price .compare { text-decoration: line-through; color: #94a3b8; font-weight: 400; font-size: 0.85rem; margin-left: 6px; }
   
-  /* ── Social Proof Badge ── */
-  .book-card__social-proof {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    background: #dcfce7; /* Light green */
-    color: #166534; /* Dark green */
-    padding: 4px 10px;
-    border-radius: 999px;
-    font-size: 0.72rem;
-    font-weight: 700;
-    margin-bottom: 16px;
-    align-self: flex-start;
-    transition: opacity 0.3s ease;
-  }
-  .book-card__social-proof.updating { opacity: 0.5; }
-  .book-card__social-proof svg { width: 12px; height: 12px; opacity: 0.8; }
-  .js-cart-count { transition: all 0.3s ease; }
 
   /* ── Add to Cart Button ── */
   .btn-atc {
@@ -715,21 +689,6 @@
     });
   }
 
-  /* ── Dynamic Social Proof Counts ── */
-  function updateSocialProof() {
-    var counts = document.querySelectorAll('.js-cart-count');
-    counts.forEach(function(el) {
-      var badge = el.closest('.book-card__social-proof');
-      if (badge) badge.classList.add('updating');
-      
-      setTimeout(function() {
-        var newCount = Math.floor(Math.random() * (25 - 7 + 1)) + 7;
-        el.textContent = newCount;
-        if (badge) badge.classList.remove('updating');
-      }, 300);
-    });
-  }
-
   /* ── Close drawer ── */
   document.getElementById('cdClose').addEventListener('click', HPCart.close);
   document.getElementById('cdOverlay').addEventListener('click', HPCart.close);
@@ -737,7 +696,6 @@
   /* ── Init ── */
   HPCart.refresh();
   initCardHovers();
-  setInterval(updateSocialProof, 7000);
   
   // Re-init hovers if content changes (for pagination/infinite scroll)
   document.addEventListener('shopify:section:load', initCardHovers);
