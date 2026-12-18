@@ -1,79 +1,58 @@
-<script>if (window.location.pathname !== '/pages/bestsellers-bundle') { window.location.replace('https://psy-cho.com/pages/bestsellers-bundle'); }</script>
-{%- assign target_handle = 'the-cbt-flip-chart-an-evidence-based-psychoeducational-tool-for-anxiety' -%}
-{%- assign cbt_product = all_products[target_handle] -%}
-{%- if cbt_product == empty -%}
-  {%- assign target_handle = 'the-cbt-flip-chart-an-evidence-based-psychoeducational-tool-for-anxiety-depression-stress-insomnia-ptsd-and-more' -%}
-  {%- assign cbt_product = all_products[target_handle] -%}
-{%- endif -%}
+{% layout 'theme' %}
+{% comment %}
+  404 page. Shopify serves it with a real 404 status, so search engines drop
+  dead URLs instead of indexing them as copies of another page.
+  Shoppers still get a way back into the store: the bundle offers, all books,
+  and a grid of popular titles.
 
-{%- comment -%}
-  Client-Side Instant Load Logic:
-  Since server-side 404 path detection is rewritten, we use blocking JS to check the URL
-  and instantly toggle visibility of the App vs 404 Content.
-{%- endcomment -%}
+  For a specific old link that should go somewhere (for example an ad URL),
+  add a URL redirect in Shopify admin: Online Store > Navigation > URL Redirects.
+  That sends a permanent 301 redirect, which is better than a script here.
+{% endcomment %}
+
 <script>
-  (function() {
-    var checkPath = window.location.pathname;
-    
-    // UPDATE TITLE FOR ALL 404 PAGES
-    // Since we are showing the homepage content, we should use the shop name or a generic welcome title
-    document.title = {{ shop.name | json }} || "Home";
-
-    // Check for custom "product-page" segment (Legacy logic kept for specific product handling if needed)
-    if (checkPath.indexOf('/product-page/') > -1 && checkPath.indexOf('the-cbt-flip-chart') > -1) {
-      // SET DOCUMENTS TITLE SPECIFICALLY FOR THIS PRODUCT
-      document.title = {{ cbt_product.title | json }} || "The CBT Flip Chart";
-
-      // Inject Styles to Hide Theme Elements & Show App Container & Mobile Fixes
-      var css = '/* Hide Theme Elements */ #shopify-section-header, #shopify-section-footer, .site-header, .site-footer, header[role="banner"], footer[role="contentinfo"], .announcement-bar, #announcement-bar { display: none !important; } /* Reset Layout */ .page-width, .container { padding: 0 !important; max-width: none !important; margin: 0 !important; width: 100% !important; } .main-content { padding-top: 0 !important; } /* Toggle Wrappers */ #standard-404-wrapper { display: none !important; } #cbt-book-bundle-wrapper { display: block !important; } /* Mobile Fixes */ @media (max-width: 768px) { .md\\:hidden.p-2 { display: block !important; } .md\\:hidden.p-2 button { background-color: #4f46e5 !important; color: white !important; font-weight: 700 !important; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); } .group .group-hover\\:opacity-100.opacity-0 { opacity: 0 !important; pointer-events: none !important; } .relative.py-16.px-4.text-center { padding-top: 1.5rem !important; padding-bottom: 0.5rem !important; } .relative.py-16.px-4.text-center h1 { margin-bottom: 0.5rem !important; font-size: 2.5rem !important; } }';
-      
-      var head = document.head || document.getElementsByTagName('head')[0];
-      var style = document.createElement('style');
-      style.type = 'text/css';
-      if (style.styleSheet){
-        style.styleSheet.cssText = css;
-      } else {
-        style.appendChild(document.createTextNode(css));
-      }
-      head.appendChild(style);
-    }
-  })();
+  // Legacy ad links from the old site's CBT Flip Chart page.
+  if (window.location.pathname.indexOf('/product-page/') === 0 &&
+      window.location.pathname.indexOf('the-cbt-flip-chart') > -1) {
+    window.location.replace('/pages/bestsellers-bundle');
+  }
 </script>
 
-{%- comment -%} Standard 404 Content {%- endcomment -%}
-{%- comment -%}
-  Standard 404 Content (Hidden as per request to show Homepage content only)
-  <div id="standard-404-wrapper">
-    <section class="error-page">
-      <div class="error-card">
-        <span class="error-eyebrow">Page not found</span>
-        <h1>Looks like the story you're after is missing.</h1>
-        <p>
-          The link you followed may be broken or the page might have been archived. Explore our featured
-          collections or head back to the homepage to continue discovering new resources.
-        </p>
-        <div class="error-actions">
-          <a href="/" class="button button-primary">Return home</a>
-          <a href="/collections/all" class="button button-secondary">Browse all collections</a>
-        </div>
-        <ul class="error-links">
-          <li><a href="/collections/new">Latest arrivals</a></li>
-          <li><a href="/collections/bestsellers">Community favorites</a></li>
-          <li><a href="/pages/contact">Connect with our team</a></li>
-        </ul>
-      </div>
-    </section>
-  </div>
-{%- endcomment -%}
+{% render 'shop-common' %}
 
-{%- comment -%} Book Bundle App Container (Always Visible on 404) {%- endcomment -%}
-<div id="cbt-book-bundle-wrapper">
-  <div class="page-width">
-    <div class="grid">
-      <div class="grid__item medium-up--five-sixths medium-up--push-one-twelfth">
-        {%- comment -%} Pass suppress_layout_styles: true so we don't hide the header on real 404s {%- endcomment -%}
-        {% render 'book-bundle-root', suppress_layout_styles: true %}
+<style>
+  .nf-hero { background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #0f3460 100%); color: #fff; text-align: center; padding: 64px 24px 56px; }
+  .nf-hero__code { display: inline-block; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase; color: #0f172a; background: #f59e0b; border-radius: 6px; padding: 4px 10px; margin-bottom: 18px; }
+  .nf-hero h1 { font-size: clamp(1.9rem, 4.5vw, 3rem); font-weight: 900; line-height: 1.1; letter-spacing: -0.02em; margin: 0 auto 14px; max-width: 760px; }
+  .nf-hero p { color: #94a3b8; font-size: 1.05rem; line-height: 1.6; max-width: 560px; margin: 0 auto 30px; }
+  .nf-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .nf-btn { display: inline-flex; align-items: center; padding: 14px 22px; border-radius: 12px; font-weight: 800; text-decoration: none; font-size: 0.98rem; }
+  .nf-btn--primary { background: #f59e0b; color: #0f172a; }
+  .nf-btn--primary:hover { background: #fbbf24; }
+  .nf-btn--ghost { color: #fff; border: 1.5px solid rgba(255,255,255,0.35); }
+  .nf-btn--ghost:hover { background: rgba(255,255,255,0.1); }
+</style>
+
+<div class="shop-page">
+  <section class="nf-hero">
+    <span class="nf-hero__code">Page not found</span>
+    <h1>We couldn&rsquo;t find that page.</h1>
+    <p>The link may be old or mistyped. Our books and bundles are all still here, starting with any 8 books for $29.</p>
+    <div class="nf-actions">
+      <a class="nf-btn nf-btn--primary" href="/pages/bestsellers-bundle">See the bestsellers bundle</a>
+      <a class="nf-btn nf-btn--ghost" href="/pages/build-a-bundle">Build your own bundle</a>
+      <a class="nf-btn nf-btn--ghost" href="{{ routes.all_products_collection_url }}">Browse all books</a>
+    </div>
+  </section>
+
+  {% if collections.frontpage.products.size > 0 %}
+    <div class="shop-container">
+      <p class="section-label">Popular books</p>
+      <div class="product-grid">
+        {% for product in collections.frontpage.products limit: 12 %}
+          {% render 'book-card', product: product %}
+        {% endfor %}
       </div>
     </div>
-  </div>
+  {% endif %}
 </div>
