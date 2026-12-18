@@ -21,14 +21,14 @@
 {% render 'shop-common' %}
 
 <style>
-  .nf-hero { background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #0f3460 100%); color: #fff; text-align: center; padding: 64px 24px 56px; }
-  .nf-hero__code { display: inline-block; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase; color: #0f172a; background: #f59e0b; border-radius: 6px; padding: 4px 10px; margin-bottom: 18px; }
-  .nf-hero h1 { font-size: clamp(1.9rem, 4.5vw, 3rem); font-weight: 900; line-height: 1.1; letter-spacing: -0.02em; margin: 0 auto 14px; max-width: 760px; }
-  .nf-hero p { color: #94a3b8; font-size: 1.05rem; line-height: 1.6; max-width: 560px; margin: 0 auto 30px; }
+  .nf-hero { background: linear-gradient(135deg, var(--psy-ink) 0%, var(--psy-ink-2) 60%, var(--psy-pine) 100%); color: #fff; text-align: center; padding: 64px 24px 56px; }
+  .nf-hero__code { display: inline-block; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase; color: var(--psy-ink); background: var(--psy-accent); border-radius: 6px; padding: 4px 10px; margin-bottom: 18px; }
+  .nf-hero h1 { font-family: var(--font-serif); font-size: clamp(2rem, 4.5vw, 3.2rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.005em; margin: 0 auto 14px; max-width: 760px; }
+  .nf-hero p { color: rgba(250, 246, 239, 0.78); font-size: 1.05rem; line-height: 1.6; max-width: 560px; margin: 0 auto 30px; }
   .nf-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-  .nf-btn { display: inline-flex; align-items: center; padding: 14px 22px; border-radius: 12px; font-weight: 800; text-decoration: none; font-size: 0.98rem; }
-  .nf-btn--primary { background: #f59e0b; color: #0f172a; }
-  .nf-btn--primary:hover { background: #fbbf24; }
+  .nf-btn { display: inline-flex; align-items: center; padding: 14px 24px; border-radius: 999px; font-weight: 800; text-decoration: none; font-size: 0.98rem; }
+  .nf-btn--primary { background: var(--psy-accent); color: var(--psy-ink); }
+  .nf-btn--primary:hover { background: var(--psy-accent-hi); }
   .nf-btn--ghost { color: #fff; border: 1.5px solid rgba(255,255,255,0.35); }
   .nf-btn--ghost:hover { background: rgba(255,255,255,0.1); }
 </style>

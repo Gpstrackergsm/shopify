@@ -11,8 +11,7 @@
     <style>
       /* CRITICAL: Force home page background color */
       body.template-index {
-        background-color: #E3F0E8 !important;
-        background: #E3F0E8 !important;
+        background: var(--psy-paper) !important;
       }
       
       /* Reset for Bundle Landing Pages - Removes white space gaps */
@@ -57,7 +56,7 @@
     </div>
     <style>
       .announce-bar {
-        background: #0f172a;
+        background: var(--psy-ink);
         color: #fff;
         padding: 10px 0;
         overflow: hidden;
@@ -86,12 +85,12 @@
         font-size: 0.82rem;
         font-weight: 600;
         letter-spacing: 0.04em;
-        color: #e2e8f0;
+        color: var(--psy-border);
       }
-      .announce-item strong { color: #fcd34d; }
+      .announce-item strong { color: var(--psy-accent-hi); }
       .announce-item .tag {
-        background: #f59e0b;
-        color: #0f172a;
+        background: var(--psy-accent);
+        color: var(--psy-ink);
         border-radius: 4px;
         padding: 2px 8px;
         font-size: 0.68rem;
@@ -99,7 +98,7 @@
         letter-spacing: 0.08em;
         text-transform: uppercase;
       }
-      .announce-dot { color: #f59e0b; font-size: 1rem; }
+      .announce-dot { color: var(--psy-accent); font-size: 1rem; }
     </style>
 
     <header class="site-header" role="banner">
@@ -140,7 +139,7 @@
       .header-auth { margin-left: auto; }
       .site-footer .footer-bottom { grid-column: 1 / -1; }
       .header-cart { display: inline-flex; align-items: center; gap: 6px; }
-      .header-cart__count { background: #f59e0b; color: #0f172a; border-radius: 999px; min-width: 20px; height: 20px; padding: 0 6px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 900; }
+      .header-cart__count { background: var(--psy-accent); color: var(--psy-ink); border-radius: 999px; min-width: 20px; height: 20px; padding: 0 6px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 900; }
       .brand-mark { font-family: Georgia, serif; font-size: 1.1rem; text-transform: none; }
       .site-footer .brand-mark--footer { font-size: 1.1rem; }
     </style>

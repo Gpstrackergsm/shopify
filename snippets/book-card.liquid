@@ -12,7 +12,7 @@
         alt="{{ product.featured_image.alt | default: product.title | escape }}"
         loading="lazy">
     {% else %}
-      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#e2e8f0;color:#94a3b8;font-size:0.8rem;">No image</div>
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--psy-border);color:var(--psy-muted-2);font-size:0.8rem;">No image</div>
     {% endif %}
     
     <!-- Hover Description Overlay -->
