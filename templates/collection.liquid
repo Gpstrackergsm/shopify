@@ -23,8 +23,8 @@
       .shop-container--compact .section-label {
         margin-bottom: 32px;
         font-size: 0.85rem;
-        color: #1e293b;
-        border-bottom: 2px solid #e2e8f0;
+        color: var(--psy-ink-2);
+        border-bottom: 2px solid var(--psy-border);
         padding-bottom: 12px;
       }
     {% endif %}
@@ -35,7 +35,7 @@
       <div class="shop-hero">
         <h1>{{ collection.title }}</h1>
         {% if collection.description != blank %}
-          <div class="shop-description" style="color:#94a3b8;max-width:600px;margin:16px auto 0;line-height:1.6;">{{ collection.description }}</div>
+          <div class="shop-description" style="color:rgba(250,246,239,0.78);max-width:600px;margin:16px auto 0;line-height:1.6;">{{ collection.description }}</div>
         {% endif %}
       </div>
     {% endunless %}
@@ -50,7 +50,7 @@
           {% endfor %}
         </div>
       {% else %}
-        <div style="text-align:center;padding:80px 24px;color:#64748b;">
+        <div style="text-align:center;padding:80px 24px;color:var(--psy-muted);">
           <p>No products found in this collection. Please check back soon.</p>
         </div>
       {% endif %}

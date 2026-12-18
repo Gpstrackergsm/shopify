@@ -1,26 +1,44 @@
 :root {
   color-scheme: light;
   --font-base: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --color-background: #ffffff;
-  --color-surface: #f9fafb;
-  --color-text: #111827;
-  --color-muted: #6b7280;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
 
-  /* Premium Dark Theme variables for global Header/Footer */
-  --color-primary: #111827;
-  /* Dark Gray / Black */
-  --color-primary-hover: #1f2937;
-  --color-primary-light: rgba(17, 24, 39, 0.12);
+  /* Psy-Cho palette: deep pine ink, warm paper, honey for buying, teal for links */
+  --psy-ink: #16302d;
+  --psy-ink-2: #1f3f3b;
+  --psy-pine: #2a5a52;
+  --psy-text: #1d2a28;
+  --psy-text-2: #3b4a47;
+  --psy-muted: #5c6b67;
+  --psy-muted-2: #93a09b;
+  --psy-paper: #faf6ef;
+  --psy-surface: #f2ece2;
+  --psy-border: #e6ded1;
+  --psy-border-2: #d3c9b8;
+  --psy-primary: #2c6e63;
+  --psy-primary-dark: #1e5048;
+  --psy-accent: #e7a23a;
+  --psy-accent-hi: #f0b95b;
+  --psy-accent-soft: #fbf1de;
+  --psy-accent-line: #efd3a0;
+  --psy-accent-text: #7a4a12;
+  --psy-success: #2f7d5b;
 
+  --color-background: var(--psy-paper);
+  --color-surface: var(--psy-surface);
+  --color-text: var(--psy-text);
+  --color-muted: var(--psy-muted);
+  --color-primary: var(--psy-ink);
+  --color-primary-hover: var(--psy-ink-2);
+  --color-primary-light: rgba(22, 48, 45, 0.12);
   --color-secondary: #ffffff;
-  --color-accent: #4f46e5;
-  /* Indigo */
-  --color-accent-dark: #3730a3;
-  --color-accent-light: rgba(79, 70, 229, 0.7);
-  --color-accent-green: #10b981;
-  --color-border: #e5e7eb;
-  --shadow-soft: 0 20px 40px rgba(31, 78, 121, 0.18);
-  --shadow-medium: 0 18px 32px rgba(31, 78, 121, 0.16);
+  --color-accent: var(--psy-primary);
+  --color-accent-dark: var(--psy-primary-dark);
+  --color-accent-light: rgba(44, 110, 99, 0.7);
+  --color-accent-green: var(--psy-success);
+  --color-border: var(--psy-border);
+  --shadow-soft: 0 20px 40px rgba(22, 48, 45, 0.12);
+  --shadow-medium: 0 18px 32px rgba(22, 48, 45, 0.1);
 }
 
 * {
@@ -67,7 +85,7 @@ a:focus {
   top: 0;
   z-index: 100;
   background: #ffffff;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--psy-border);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
   height: 64px;
   /* Fixed compact height */
@@ -106,7 +124,7 @@ a:focus {
   width: 32px;
   height: 32px;
   border-radius: 4px;
-  background: #111827;
+  background: var(--psy-ink);
   color: #ffffff;
   font-size: 0.75rem;
   font-weight: 800;
@@ -123,7 +141,7 @@ a:focus {
 .brand-name {
   font-size: 1.15rem;
   font-weight: 900;
-  color: #111827;
+  color: var(--psy-ink);
   white-space: nowrap;
 }
 
@@ -131,7 +149,7 @@ a:focus {
   font-size: 0.6rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: #6b7280;
+  color: var(--psy-muted);
   font-weight: 600;
 }
 
@@ -154,12 +172,12 @@ a:focus {
   text-decoration: none;
   font-weight: 600;
   font-size: 0.9rem;
-  color: #374151;
+  color: var(--psy-text-2);
   transition: color 0.15s ease;
 }
 
 .primary-nav a:hover {
-  color: #111827;
+  color: var(--psy-ink);
 }
 
 .header-auth {
@@ -171,18 +189,18 @@ a:focus {
 .header-auth__link {
   font-weight: 600;
   font-size: 0.9rem;
-  color: #374151;
+  color: var(--psy-text-2);
   text-decoration: none;
 }
 
 .header-auth__link:hover {
-  color: #111827;
+  color: var(--psy-ink);
 }
 
 .header-auth__cta {
   padding: 0.5rem 1.25rem;
   border-radius: 4px;
-  background: #111827;
+  background: var(--psy-ink);
   color: #ffffff;
   font-weight: 700;
   font-size: 0.85rem;
@@ -191,7 +209,7 @@ a:focus {
 }
 
 .header-auth__cta:hover {
-  background: #1f2937;
+  background: var(--psy-ink-2);
 }
 
 /* ---------------- GENERAL SECTIONS ---------------- */
@@ -314,7 +332,7 @@ a:focus {
   background: var(--color-secondary);
   border-radius: 28px;
   padding: 3rem clamp(1.5rem, 5vw, 3.25rem);
-  border: 2px solid rgba(31, 78, 121, 0.25);
+  border: 2px solid rgba(22, 48, 45, 0.25);
   box-shadow: var(--shadow-soft);
   color: var(--color-text);
 }
@@ -358,7 +376,7 @@ a:focus {
   background: var(--color-secondary);
   border-radius: 20px;
   padding: 1.75rem 1.5rem;
-  border: 1px solid rgba(31, 78, 121, 0.25);
+  border: 1px solid rgba(22, 48, 45, 0.25);
   box-shadow: var(--shadow-medium);
   position: relative;
   overflow: hidden;
@@ -368,7 +386,7 @@ a:focus {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(31, 78, 121, 0.08);
+  background: transparent;
   pointer-events: none;
 }
 
@@ -412,7 +430,7 @@ a:focus {
   gap: 0.4rem;
   padding: 0.35rem 0.6rem;
   border-radius: 999px;
-  border: 1px solid rgba(31, 78, 121, 0.25);
+  border: 1px solid rgba(22, 48, 45, 0.25);
   background: var(--color-secondary);
 }
 
@@ -421,7 +439,7 @@ a:focus {
 }
 
 .cart-limit-remove-button {
-  border: 1px solid rgba(31, 78, 121, 0.4);
+  border: 1px solid rgba(22, 48, 45, 0.4);
   background: var(--color-secondary);
   padding: 0.25rem 0.5rem;
   font-size: 0.85rem;
@@ -439,7 +457,7 @@ a:focus {
 
 .cart-limit-remove-button:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(30, 77, 140, 0.4);
+  box-shadow: 0 0 0 3px rgba(44, 110, 99, 0.4);
 }
 
 .cart-limit-item-quantity-button {
@@ -467,12 +485,12 @@ a:focus {
 
 .cart-limit-item-quantity-button:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(30, 77, 140, 0.4);
+  box-shadow: 0 0 0 3px rgba(44, 110, 99, 0.4);
 }
 
 .cart-limit-item-quantity-button[disabled] {
-  background: rgba(31, 78, 121, 0.12);
-  color: rgba(31, 78, 121, 0.4);
+  background: rgba(22, 48, 45, 0.12);
+  color: rgba(22, 48, 45, 0.4);
   cursor: not-allowed;
   transform: none;
 }
@@ -552,7 +570,7 @@ a:focus {
 
 .footer-brand p {
   margin: 0;
-  color: rgba(243, 244, 246, 0.85);
+  color: rgba(250, 246, 239, 0.85);
   line-height: 1.6;
 }
 
@@ -561,7 +579,7 @@ a:focus {
   font-size: 0.9rem;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: rgba(243, 244, 246, 0.85);
+  color: rgba(250, 246, 239, 0.85);
 }
 
 .footer-links ul {
@@ -573,7 +591,7 @@ a:focus {
 }
 
 .footer-links a {
-  color: rgba(241, 245, 249, 0.85);
+  color: rgba(250, 246, 239, 0.85);
   text-decoration: none;
   font-size: 0.95rem;
 }
@@ -585,7 +603,7 @@ a:focus {
 }
 
 .footer-bottom {
-  border-top: 1px solid rgba(241, 245, 249, 0.35);
+  border-top: 1px solid rgba(250, 246, 239, 0.35);
   padding: 1.5rem;
   max-width: 1240px;
   margin: 0 auto;
@@ -593,7 +611,7 @@ a:focus {
   flex-wrap: wrap;
   gap: 0.75rem 1.5rem;
   justify-content: space-between;
-  color: rgba(241, 245, 249, 0.85);
+  color: rgba(250, 246, 239, 0.85);
 }
 
 .footer-bottom__links {
@@ -602,7 +620,7 @@ a:focus {
 }
 
 .footer-bottom__links a {
-  color: rgba(241, 245, 249, 0.85);
+  color: rgba(250, 246, 239, 0.85);
   text-decoration: none;
   font-size: 0.9rem;
 }
@@ -794,7 +812,7 @@ a:focus {
   align-items: center;
   justify-content: center;
   border-radius: 24px;
-  background: rgba(31, 78, 121, 0.08);
+  background: rgba(22, 48, 45, 0.08);
   color: var(--color-muted);
   font-weight: 600;
   text-transform: uppercase;
@@ -951,7 +969,7 @@ a:focus {
 .product__feature-badges li {
   padding: 0.35rem 0.75rem;
   border-radius: 999px;
-  background: rgba(30, 77, 140, 0.16);
+  background: rgba(44, 110, 99, 0.16);
   color: var(--color-secondary);
   font-size: 0.85rem;
   font-weight: 600;
@@ -965,7 +983,7 @@ a:focus {
   border-radius: 24px;
   background: var(--color-secondary);
   box-shadow: var(--shadow-soft);
-  border: 1px solid rgba(30, 77, 140, 0.18);
+  border: 1px solid rgba(44, 110, 99, 0.18);
   color: var(--color-text);
 }
 
@@ -1027,7 +1045,7 @@ a:focus {
   width: 100%;
   padding: 0.85rem 1rem;
   border-radius: 12px;
-  border: 1px solid rgba(31, 78, 121, 0.25);
+  border: 1px solid rgba(22, 48, 45, 0.25);
   font-size: 1rem;
   font-family: inherit;
   appearance: none;
@@ -1212,7 +1230,7 @@ a:focus {
   padding: 1.75rem;
   border-radius: 20px;
   background: var(--color-secondary);
-  border: 1px solid rgba(31, 78, 121, 0.25);
+  border: 1px solid rgba(22, 48, 45, 0.25);
   box-shadow: var(--shadow-medium);
   justify-items: start;
 }
@@ -1251,7 +1269,7 @@ a:focus {
   padding: 1.75rem;
   border-radius: 20px;
   background: var(--color-secondary);
-  border: 1px solid rgba(31, 78, 121, 0.25);
+  border: 1px solid rgba(22, 48, 45, 0.25);
   box-shadow: var(--shadow-soft);
 }
 
@@ -1357,7 +1375,7 @@ a:focus {
   padding: 1.25rem;
   border-radius: 18px;
   background: var(--color-secondary);
-  border: 1px solid rgba(31, 78, 121, 0.25);
+  border: 1px solid rgba(22, 48, 45, 0.25);
   box-shadow: var(--shadow-soft);
 }
 
@@ -1379,7 +1397,7 @@ a:focus {
   gap: 0.75rem;
   border-radius: 20px;
   background: var(--color-secondary);
-  border: 1px solid rgba(31, 78, 121, 0.25);
+  border: 1px solid rgba(22, 48, 45, 0.25);
 }
 
 .product-spotlight {
@@ -1388,7 +1406,7 @@ a:focus {
   padding: 1.75rem;
   background: var(--color-surface);
   border-radius: 24px;
-  border: 1px solid rgba(31, 78, 121, 0.25);
+  border: 1px solid rgba(22, 48, 45, 0.25);
   box-shadow: var(--shadow-soft);
 }
 
@@ -1421,7 +1439,7 @@ a:focus {
   padding: 1.25rem;
   border-radius: 16px;
   background: var(--color-secondary);
-  border: 1px solid rgba(31, 78, 121, 0.22);
+  border: 1px solid rgba(22, 48, 45, 0.22);
   box-shadow: var(--shadow-soft);
 }
 
@@ -1450,8 +1468,8 @@ a:focus {
   gap: 0.6rem;
   padding: 0.6rem 0.75rem;
   border-radius: 12px;
-  background: rgba(31, 78, 121, 0.08);
-  border: 1px solid rgba(31, 78, 121, 0.14);
+  background: rgba(22, 48, 45, 0.08);
+  border: 1px solid rgba(22, 48, 45, 0.14);
 }
 
 .product-spotlight__assurances li::before {
@@ -1489,7 +1507,7 @@ a:focus {
 
 .product__accordion details {
   border-radius: 18px;
-  border: 1px solid rgba(31, 78, 121, 0.25);
+  border: 1px solid rgba(22, 48, 45, 0.25);
   background: var(--color-secondary);
   padding: 0 1.25rem;
   box-shadow: var(--shadow-soft);
@@ -1820,8 +1838,40 @@ a:focus {
 
 /* ---------------- HOME PAGE OVERRIDES ---------------- */
 body.template-index {
-  --color-background: #E3F0E8;
-  /* Premium subtle green */
-  background-color: #E3F0E8 !important;
-  background: #E3F0E8 !important;
+  background: var(--psy-paper) !important;
 }
+
+/* ---------------- STYLE REFRESH ---------------- */
+:focus-visible { outline: 2px solid var(--psy-primary); outline-offset: 2px; }
+::selection { background: var(--psy-accent-soft); color: var(--psy-ink); }
+
+.site-header {
+  background: rgba(250, 246, 239, 0.92);
+  -webkit-backdrop-filter: saturate(140%) blur(10px);
+  backdrop-filter: saturate(140%) blur(10px);
+  border-bottom: 1px solid var(--psy-border);
+  box-shadow: none;
+}
+.brand-mark { border-radius: 9px; background: var(--psy-ink); color: var(--psy-accent); }
+.brand-name { font-family: var(--font-serif); font-weight: 700; color: var(--psy-ink); letter-spacing: 0.01em; }
+.brand-tagline { color: var(--psy-muted); font-family: var(--font-base); }
+.primary-nav a, .header-auth__link { color: var(--psy-text-2); position: relative; }
+.primary-nav a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px;
+  background: var(--psy-accent); border-radius: 2px; transform: scaleX(0); transition: transform 0.2s ease;
+}
+.primary-nav a:hover { color: var(--psy-ink); }
+.primary-nav a:hover::after { transform: scaleX(1); }
+.header-auth__cta { border-radius: 999px; background: var(--psy-ink); }
+.header-auth__cta:hover { background: var(--psy-pine); color: #fff; }
+
+.site-footer { background: var(--psy-ink); }
+.site-footer .brand-mark--footer { background: var(--psy-accent); color: var(--psy-ink); }
+.footer-links h3 { color: var(--psy-accent-hi); font-size: 0.78rem; }
+.footer-links a:hover, .footer-links a:focus { color: #fff; }
+.footer-bottom { border-top-color: rgba(250, 246, 239, 0.15); }
+
+.cart-redirect, .cart-limit { background: var(--psy-paper); }
+.cart-redirect-content, .cart-limit-content { border: 1px solid var(--psy-border); border-radius: 20px; }
+.cart-redirect-content h1, .cart-limit-content h1 { font-family: var(--font-serif); font-weight: 700; color: var(--psy-ink); }
+.cart-limit-item { background: var(--psy-paper); border: 1px solid var(--psy-border); box-shadow: none; border-radius: 16px; }
