@@ -35,7 +35,6 @@
   .pdp__thumb img { display: block; width: 100%; height: auto; }
   .pdp__thumb.is-active, .pdp__thumb:hover { border-color: var(--psy-accent); }
 
-  .pdp__vendor { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--psy-primary); margin: 0 0 8px; }
   .pdp__title { font-family: var(--font-serif); font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.12; font-weight: 700; color: var(--psy-ink); letter-spacing: -0.005em; margin: 0 0 16px; }
   .pdp__price { display: flex; align-items: baseline; gap: 12px; margin-bottom: 24px; }
   .pdp__price-current { font-size: 1.8rem; font-weight: 800; color: var(--psy-ink); }
@@ -103,9 +102,6 @@
       </div>
 
       <div class="pdp__info">
-        {% if product.vendor != blank and product.vendor != shop.name %}
-          <p class="pdp__vendor">{{ product.vendor | escape }}</p>
-        {% endif %}
         <h1 class="pdp__title">{{ product.title | escape }}</h1>
 
         <div class="pdp__price">
@@ -188,7 +184,6 @@
   "url": {{ request.origin | append: product.url | json }},
   {% if product.featured_image %}"image": [{{ product.featured_image | image_url: width: 1200 | prepend: 'https:' | json }}],{% endif %}
   "description": {{ product.description | strip_html | strip_newlines | truncate: 500 | json }},
-  {% if product.vendor != blank %}"brand": { "@type": "Brand", "name": {{ product.vendor | json }} },{% endif %}
   "offers": [
     {%- for v in product.variants -%}
     {
