@@ -1,0 +1,54 @@
+{% comment %}
+  Contact page: page content (if any), a contact form that emails the store
+  through Shopify, and the store's support details.
+{% endcomment %}
+<section class="page page--contact" id="page-{{ page.handle }}">
+  <div class="page-header">
+    <h1 class="page-title">{{ page.title | escape }}</h1>
+    <p class="page-lead">Questions about an order, a download or a bundle? Send us a message and we&rsquo;ll reply by email.</p>
+  </div>
+
+  <div class="contact-grid">
+    <div class="contact-card">
+      {% form 'contact', class: 'contact-form' %}
+        {% if form.posted_successfully? %}
+          <p class="form-note form-note--ok" role="status">Thanks, your message has been sent. We&rsquo;ll reply by email.</p>
+        {% endif %}
+        {% if form.errors %}
+          <div class="form-note form-note--error" role="alert">{{ form.errors | default_errors }}</div>
+        {% endif %}
+        <div class="field">
+          <label for="ContactName">Name</label>
+          <input id="ContactName" type="text" name="contact[name]" autocomplete="name" value="{{ form.name | default: customer.name | escape }}">
+        </div>
+        <div class="field">
+          <label for="ContactEmail">Email <span aria-hidden="true">*</span></label>
+          <input id="ContactEmail" type="email" name="contact[email]" autocomplete="email" required value="{{ form.email | default: customer.email | escape }}">
+        </div>
+        <div class="field">
+          <label for="ContactOrder">Order number (optional)</label>
+          <input id="ContactOrder" type="text" name="contact[order]" placeholder="#1023" value="{{ form.order | escape }}">
+        </div>
+        <div class="field">
+          <label for="ContactBody">Message <span aria-hidden="true">*</span></label>
+          <textarea id="ContactBody" name="contact[body]" rows="6" required>{{ form.body | escape }}</textarea>
+        </div>
+        <button type="submit" class="contact-submit">Send message</button>
+      {% endform %}
+    </div>
+
+    <aside class="contact-aside">
+      {% if page.content != blank %}
+        <div class="rte">{{ page.content }}</div>
+      {% endif %}
+      <h2>Other ways to reach us</h2>
+      <ul>
+        {% if shop.email != blank %}
+          <li><strong>Email:</strong> <a href="mailto:{{ shop.email | escape }}">{{ shop.email | escape }}</a></li>
+        {% endif %}
+        <li><strong>Downloads:</strong> your files are emailed right after purchase. Check your spam folder before writing to us.</li>
+        <li><a href="{{ routes.root_url }}policies/refund-policy">Refund policy</a> &middot; <a href="{{ routes.root_url }}policies/terms-of-service">Terms</a></li>
+      </ul>
+    </aside>
+  </div>
+</section>
