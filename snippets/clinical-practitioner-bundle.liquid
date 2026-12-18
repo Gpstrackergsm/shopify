@@ -415,7 +415,7 @@
       '{{ v1.id }}','{{ v2.id }}','{{ v3.id }}',
       '{{ v4.id }}','{{ v5.id }}','{{ v6.id }}','{{ v7.id }}','{{ v8.id }}'
     ];
-    if (variants.some(v => !v || v === '')) { alert('Bundle error. Please try again.'); return; }
+    if (variants.some(v => !v || v === '')) { psyBundleMissing(variants, ['the-cbt-flip-chart-an-evidence-based-psychoeducational-tool-for-anxiety', 'motivational-interviewing-in-health-care-helping-patients-change-behavior-applications-of-motivational-interviewing-series', 'attachment-focused-emdr-healing-relational-trauma', 'the-body-keeps-the-score-brain-mind-and-body-in-the-healing-of-trauma', 'the-self-led-internal-family-systems-workbook-learn-ifs-skills-to-understand-and-love-all-your-parts', 'the-making-of-a-therapist-a-practical-guide-for-the-inner-journey-norton-series-on-interpersonal-neurobiology', 'dbt-skills-training-handouts-and-worksheets-revised-edition-spiral-bound-paperback-by-marsha-m-linehan-author', 'evidence-based-counselling-psychotherapy-for-the-21st-century-practitioner']); return; }
     document.querySelectorAll('.cpb-btn-primary').forEach(b => { b.textContent = 'Processing…'; b.disabled = true; });
     fetch('/cart/clear.js', { method: 'POST' })
       .then(() => fetch('/cart/add.js', {
@@ -432,3 +432,4 @@
       });
   }
 </script>
+{% render 'bundle-missing-book' %}

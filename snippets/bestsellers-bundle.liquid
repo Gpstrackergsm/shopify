@@ -660,7 +660,7 @@
       '{{ v4.id }}', '{{ v5.id }}', '{{ v6.id }}',
       '{{ v7.id }}', '{{ v8.id }}'
     ];
-    if (variants.some(v => !v || v === '')) { alert('Bundle error. Please try again.'); return; }
+    if (variants.some(v => !v || v === '')) { psyBundleMissing(variants, ['the-somatic-therapy-handbook-a-transformative-guide-to-trauma-recovery-anxiety-relief-nervous-system-regulation-and-releasing-emotional-blockages-body-soul-mind-body-trauma-recovery', 'the-cbt-flip-chart-an-evidence-based-psychoeducational-tool-for-anxiety', 'anchored-how-to-befriend-your-nervous-system-using-polyvagal-theory', 'the-making-of-a-therapist-a-practical-guide-for-the-inner-journey-norton-series-on-interpersonal-neurobiology', 'cognitive-behavioural-therapy-workbook-for-dummies', 'anger-management-workbook-for-men-take-control-of-your-anger-and-master-your-emotions', 'the-body-keeps-the-score-brain-mind-and-body-in-the-healing-of-trauma', 'the-self-led-internal-family-systems-workbook-learn-ifs-skills-to-understand-and-love-all-your-parts']); return; }
     document.querySelectorAll('.bb-btn-primary').forEach(b => { b.textContent = 'Processing…'; b.disabled = true; });
     const items = variants.map(id => ({ id: parseInt(id), quantity: 1 }));
     fetch('/cart/clear.js', { method: 'POST' })
@@ -678,3 +678,4 @@
       });
   }
 </script>
+{% render 'bundle-missing-book' %}

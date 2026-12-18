@@ -418,7 +418,7 @@
       '{{ v4.id }}','{{ v5.id }}','{{ v6.id }}',
       '{{ v7.id }}','{{ v8.id }}'
     ];
-    if (variants.some(v => !v || v === '')) { alert('Bundle error. Please try again.'); return; }
+    if (variants.some(v => !v || v === '')) { psyBundleMissing(variants, ['superhero-therapy-for-anxiety-and-trauma', 'the-guide-to-play-therapy-documentation-and-parent-consultation', 'play-therapy-4th-edition', 'taking-charge-of-adult-adhd-proven-strategies-to-succeed-at-work-at-home-and-in-relationships', 'permission-to-feel-the-power-of-emotional-intelligence-to-achieve-well-being-and-success', 'master-your-emotions-develop-emotional-intelligence-and-discover-the-essential-rules-of-when-and-how-to-control-your-feelings', 'the-boy-who-was-raised-as-a-dog-and-other-stories-from-a-child-psychiatrists-notebook-what-traumatized-children-can-teach-us-about-loss-love-and-healing', 'essential-art-therapy-exercises-effective-techniques-to-manage-anxiety-depression-and-ptsd']); return; }
     document.querySelectorAll('.cft-btn-primary').forEach(b => { b.textContent = 'Processing…'; b.disabled = true; });
     fetch('/cart/clear.js', { method: 'POST' })
       .then(() => fetch('/cart/add.js', {
@@ -435,3 +435,4 @@
       });
   }
 </script>
+{% render 'bundle-missing-book' %}

@@ -1,0 +1,51 @@
+{% comment %}
+  Shown when a shopper clicks "Get All 8 Books" but one or more books in the
+  bundle no longer exist in the store (renamed handle, deleted or unpublished
+  product). Replaces the old "Bundle error. Please try again." alert.
+
+  - Shopper sees a short explanation and a link to build their own bundle.
+  - Google Analytics gets a "bundle_missing_book" event with the page and the
+    missing product handles, so broken bundles show up in reports.
+  - The browser console lists the missing handles.
+
+  Usage, from a bundle page's checkout script:
+    psyBundleMissing(variants, ['handle-1', 'handle-2', ...]);
+  where handles are in the same order as the variant IDs.
+  The daily GitHub check (scripts/check_bundle_books.py) catches the same
+  problem before shoppers do.
+{% endcomment %}
+<script>
+  window.psyBundleMissing = window.psyBundleMissing || function (variants, handles) {
+    var missing = handles.filter(function (h, i) { return !variants[i] || variants[i] === '0'; });
+    console.warn('Bundle has missing books:', missing);
+    if (typeof gtag === 'function') {
+      gtag('event', 'bundle_missing_book', {
+        bundle_page: window.location.pathname,
+        missing_books: missing.join(','),
+        missing_count: missing.length
+      });
+    }
+
+    var old = document.getElementById('psy-bundle-missing');
+    if (old) old.remove();
+    var box = document.createElement('div');
+    box.id = 'psy-bundle-missing';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-labelledby', 'psy-bundle-missing-title');
+    box.innerHTML =
+      '<div style="position:fixed;inset:0;background:rgba(15,23,42,0.7);z-index:100000;display:flex;align-items:center;justify-content:center;padding:20px;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',sans-serif;">' +
+        '<div style="background:#fff;color:#0f172a;max-width:420px;width:100%;border-radius:16px;padding:28px 24px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.4);">' +
+          '<h2 id="psy-bundle-missing-title" style="font-size:1.25rem;font-weight:800;margin:0 0 10px;">This bundle is temporarily unavailable</h2>' +
+          '<p style="color:#475569;line-height:1.55;margin:0 0 22px;font-size:0.98rem;">One of the books in this bundle can&rsquo;t be added right now. You can still pick any 8 books for $29.</p>' +
+          '<a href="/pages/build-a-bundle" style="display:block;background:#f59e0b;color:#0f172a;font-weight:800;text-decoration:none;padding:14px 18px;border-radius:12px;margin-bottom:10px;">Build your own bundle</a>' +
+          '<button type="button" data-close style="background:none;border:0;color:#64748b;font-weight:600;cursor:pointer;padding:8px;font-size:0.95rem;">Close</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(box);
+    var close = box.querySelector('[data-close]');
+    close.addEventListener('click', function () { box.remove(); });
+    box.firstChild.addEventListener('click', function (e) { if (e.target === box.firstChild) box.remove(); });
+    close.focus();
+  };
+</script>

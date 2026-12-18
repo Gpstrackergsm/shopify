@@ -628,7 +628,7 @@
       '{{ v7.id }}', '{{ v8.id }}'
     ];
     if (variants.some(v => !v || v === '')) {
-      alert('Bundle error. Please try again.');
+      psyBundleMissing(variants, ['self-therapy-a-step-by-step-guide-to-creating-wholeness-using-ifs-a-cutting-edge-psychotherapy', 'the-internal-family-systems-workbook-a-guide-to-discover-your-self-and-heal-your-parts-sounds-true-inner-workbooks', 'the-body-keeps-the-score-brain-mind-and-body-in-the-healing-of-trauma', 'anchored-how-to-befriend-your-nervous-system-using-polyvagal-theory', 'the-dialectical-behavior-therapy-skills-workbook-for-anger-using-dbt-mindfulness-and-emotion-regulation-skills-to-manage-anger-new-harbinger-self-help-workbooks', 'anger-management-workbook-for-men-take-control-of-your-anger-and-master-your-emotions', 'healing-the-fragmented-selves-of-trauma-survivors', 'dont-let-your-emotions-run-your-life-how-dialectical-behavior-therapy-can-put-you-in-control']);
       return;
     }
     document.querySelectorAll('.fb-btn-primary').forEach(b => {
@@ -654,3 +654,4 @@
       });
   }
 </script>
+{% render 'bundle-missing-book' %}

@@ -415,7 +415,7 @@
       '{{ v1.id }}','{{ v2.id }}','{{ v3.id }}',
       '{{ v4.id }}','{{ v5.id }}','{{ v6.id }}','{{ v7.id }}','{{ v8.id }}'
     ];
-    if (variants.some(v => !v || v === '')) { alert('Bundle error. Please try again.'); return; }
+    if (variants.some(v => !v || v === '')) { psyBundleMissing(variants, ['the-body-keeps-the-score-brain-mind-and-body-in-the-healing-of-trauma', 'attachment-focused-emdr-healing-relational-trauma', 'healing-the-fragmented-selves-of-trauma-survivors', 'self-therapy-a-step-by-step-guide-to-creating-wholeness-using-ifs-a-cutting-edge-psychotherapy', 'transcending-trauma-healing-complex-ptsd-with-internal-family-systems', 'the-somatic-therapy-handbook-a-transformative-guide-to-trauma-recovery-anxiety-relief-nervous-system-regulation-and-releasing-emotional-blockages-body-soul-mind-body-trauma-recovery', 'somatic-internal-family-systems-therapy-awareness-breath-resonance-movement-and-touch-in-practice-endorsed-by-top-experts-in-therapeutic-healing-modalities', 'anchored-how-to-befriend-your-nervous-system-using-polyvagal-theory']); return; }
     document.querySelectorAll('.sif-btn-primary').forEach(b => { b.textContent = 'Processing…'; b.disabled = true; });
     fetch('/cart/clear.js', { method: 'POST' })
       .then(() => fetch('/cart/add.js', {
@@ -432,3 +432,4 @@
       });
   }
 </script>
+{% render 'bundle-missing-book' %}

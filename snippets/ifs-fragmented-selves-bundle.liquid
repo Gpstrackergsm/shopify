@@ -391,7 +391,7 @@
       '{{ v1.id }}','{{ v2.id }}','{{ v3.id }}',
       '{{ v4.id }}','{{ v5.id }}','{{ v6.id }}','{{ v7.id }}','{{ v8.id }}'
     ];
-    if (variants.some(v => !v || v === '')) { alert('Bundle error. Please try again.'); return; }
+    if (variants.some(v => !v || v === '')) { psyBundleMissing(variants, ['parts-work-an-illustrated-guide-to-your-inner-life-by-tom-holmes', 'transcending-trauma-healing-complex-ptsd-with-internal-family-systems', 'embracing-our-fragmented-selves-a-workbook-for-trauma-survivors-and-therapists', 'the-self-led-internal-family-systems-workbook-learn-ifs-skills-to-understand-and-love-all-your-parts', 'healing-the-fragmented-selves-of-trauma-survivors', 'somatic-internal-family-systems-therapy-awareness-breath-resonance-movement-and-touch-in-practice-endorsed-by-top-experts-in-therapeutic-healing-modalities', 'self-therapy-a-step-by-step-guide-to-creating-wholeness-using-ifs-a-cutting-edge-psychotherapy', 'the-body-keeps-the-score-brain-mind-and-body-in-the-healing-of-trauma']); return; }
     document.querySelectorAll('.ifs-btn-primary').forEach(b => { b.textContent = 'Processing…'; b.disabled = true; });
     fetch('/cart/clear.js', { method: 'POST' })
       .then(() => fetch('/cart/add.js', {
@@ -408,3 +408,4 @@
       });
   }
 </script>
+{% render 'bundle-missing-book' %}

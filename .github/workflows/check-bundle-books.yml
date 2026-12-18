@@ -1,0 +1,27 @@
+name: Check bundle books
+
+# Fails (and GitHub emails you) when a bundle page links to a book that no
+# longer exists in the store. Runs daily, after theme changes, and on demand
+# from the Actions tab ("Run workflow").
+on:
+  schedule:
+    - cron: "17 13 * * *"
+  push:
+    branches: [main]
+    paths: ["snippets/**", "templates/**", "layout/**", "scripts/check_bundle_books.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check every bundle book exists in the store
+        run: python3 scripts/check_bundle_books.py --store https://psy-cho.com
