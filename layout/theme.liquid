@@ -4,7 +4,8 @@
     {% render 'site-tracking' %}
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>{{ page_title | escape }}</title>
+    <title>{{ page_title | escape }}{% if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' | escape }}"{% endif %}{% if current_page != 1 %} &ndash; Page {{ current_page }}{% endif %}{% unless page_title contains shop.name %} &ndash; {{ shop.name | escape }}{% endunless %}</title>
+    {% render 'seo-meta' %}
     <link rel="icon" href="{{ 'favicon.svg' | asset_url }}" type="image/svg+xml">
     {{ content_for_header }}
     {{ 'theme.css' | asset_url | stylesheet_tag }}
@@ -190,7 +191,6 @@
         </div>
       </div>
     </footer>
-    {{ 'theme.js' | asset_url | script_tag }}
     {{ content_for_footer }}
   </body>
 </html>
