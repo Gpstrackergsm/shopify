@@ -1,1 +1,289 @@
-<script>window.location.replace("/");</script>
+{% layout 'theme' %}
+{% comment %}
+  Default product page, used by every product without its own template.
+  Reuses shop-common for the cart drawer (HPCart), toast and sticky bar.
+{% endcomment %}
+
+{% render 'shop-common' %}
+
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+{%- assign related_collection = collections.frontpage -%}
+{%- if product.collections.size > 0 -%}
+  {%- for c in product.collections -%}
+    {%- if c.handle != 'all' and c.products_count > 1 -%}
+      {%- assign related_collection = c -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+
+<style>
+  .pdp { max-width: 1200px; margin: 0 auto; padding: 40px 24px 64px; }
+  .pdp__crumbs { font-size: 0.85rem; color: #64748b; margin-bottom: 24px; }
+  .pdp__crumbs a { color: #64748b; text-decoration: none; }
+  .pdp__crumbs a:hover { color: #0f172a; text-decoration: underline; }
+  .pdp__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: start; }
+  @media (max-width: 860px) { .pdp__grid { grid-template-columns: 1fr; gap: 28px; } }
+
+  .pdp__media { position: sticky; top: 72px; }
+  @media (max-width: 860px) { .pdp__media { position: static; } }
+  .pdp__main-img { background: #fff; border-radius: 16px; box-shadow: 0 10px 30px rgba(15,23,42,0.08); padding: 24px; display: flex; justify-content: center; }
+  .pdp__main-img img { width: 100%; max-width: 420px; height: auto; border-radius: 6px; }
+  .pdp__no-img { width: 100%; aspect-ratio: 2 / 3; display: flex; align-items: center; justify-content: center; background: #e2e8f0; color: #94a3b8; border-radius: 6px; }
+  .pdp__thumbs { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+  .pdp__thumb { border: 2px solid transparent; border-radius: 8px; padding: 0; background: #fff; cursor: pointer; width: 64px; overflow: hidden; }
+  .pdp__thumb img { display: block; width: 100%; height: auto; }
+  .pdp__thumb.is-active, .pdp__thumb:hover { border-color: #f59e0b; }
+
+  .pdp__vendor { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #64748b; margin: 0 0 8px; }
+  .pdp__title { font-size: clamp(1.6rem, 3.2vw, 2.4rem); line-height: 1.15; font-weight: 900; color: #0f172a; letter-spacing: -0.02em; margin: 0 0 16px; }
+  .pdp__price { display: flex; align-items: baseline; gap: 12px; margin-bottom: 24px; }
+  .pdp__price-current { font-size: 1.8rem; font-weight: 800; color: #0f172a; }
+  .pdp__price-compare { font-size: 1.1rem; color: #94a3b8; text-decoration: line-through; }
+  .pdp__price-badge { background: #dcfce7; color: #166534; font-size: 0.75rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+
+  .pdp__form label { display: block; font-size: 0.85rem; font-weight: 700; color: #334155; margin-bottom: 6px; }
+  .pdp__select { width: 100%; padding: 12px 14px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 1rem; background: #fff; margin-bottom: 18px; }
+  .pdp__buttons { display: grid; gap: 12px; }
+  .pdp__btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 16px 20px; border-radius: 12px; font-size: 1.05rem; font-weight: 800; cursor: pointer; border: 0; transition: transform .1s ease, background .2s ease; }
+  .pdp__btn:active { transform: scale(0.98); }
+  .pdp__btn:disabled { opacity: .55; cursor: not-allowed; }
+  .pdp__btn--atc { background: #0f172a; color: #fff; }
+  .pdp__btn--atc:hover:not(:disabled) { background: #1e293b; }
+  .pdp__btn--buy { background: #f59e0b; color: #0f172a; }
+  .pdp__btn--buy:hover:not(:disabled) { background: #fbbf24; }
+  .pdp__digital { font-size: 0.85rem; color: #475569; margin: 14px 0 0; }
+
+  .pdp__bundle { margin-top: 28px; padding: 18px 20px; border-radius: 14px; background: #fffbeb; border: 1.5px solid #fcd34d; display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .pdp__bundle p { margin: 0; color: #78350f; font-weight: 600; }
+  .pdp__bundle strong { color: #0f172a; }
+  .pdp__bundle a { background: #0f172a; color: #fff; text-decoration: none; padding: 10px 16px; border-radius: 10px; font-weight: 800; font-size: 0.9rem; white-space: nowrap; }
+
+  .pdp__desc { margin-top: 32px; color: #334155; line-height: 1.75; font-size: 1rem; }
+  .pdp__desc h2, .pdp__desc h3 { color: #0f172a; margin: 1.4em 0 .5em; }
+  .pdp__desc img { max-width: 100%; height: auto; }
+
+  .pdp-related { max-width: 1400px; margin: 0 auto; padding: 0 24px 120px; }
+</style>
+
+<div class="shop-page">
+  <section class="pdp" id="product-{{ product.handle }}">
+    <nav class="pdp__crumbs" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}">Home</a> /
+      {% if related_collection and related_collection.handle != 'frontpage' %}
+        <a href="{{ related_collection.url }}">{{ related_collection.title | escape }}</a> /
+      {% endif %}
+      <span>{{ product.title | escape }}</span>
+    </nav>
+
+    <div class="pdp__grid">
+      <div class="pdp__media">
+        <div class="pdp__main-img">
+          {% if product.featured_image %}
+            <img id="pdpMainImg"
+                 src="{{ product.featured_image | image_url: width: 900 }}"
+                 alt="{{ product.featured_image.alt | default: product.title | escape }}"
+                 width="{{ product.featured_image.width }}"
+                 height="{{ product.featured_image.height }}">
+          {% else %}
+            <div class="pdp__no-img">No image</div>
+          {% endif %}
+        </div>
+        {% if product.images.size > 1 %}
+          <div class="pdp__thumbs">
+            {% for image in product.images limit: 8 %}
+              <button type="button" class="pdp__thumb{% if forloop.first %} is-active{% endif %}"
+                      data-src="{{ image | image_url: width: 900 }}"
+                      aria-label="Show image {{ forloop.index }}">
+                <img src="{{ image | image_url: width: 140 }}" alt="" loading="lazy" width="64" height="{{ 64 | divided_by: image.aspect_ratio | round }}">
+              </button>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="pdp__info">
+        {% if product.vendor != blank and product.vendor != shop.name %}
+          <p class="pdp__vendor">{{ product.vendor | escape }}</p>
+        {% endif %}
+        <h1 class="pdp__title">{{ product.title | escape }}</h1>
+
+        <div class="pdp__price">
+          <span class="pdp__price-current" id="pdpPrice">{{ current_variant.price | money }}</span>
+          <span class="pdp__price-compare" id="pdpCompare"{% unless current_variant.compare_at_price > current_variant.price %} hidden{% endunless %}>{{ current_variant.compare_at_price | money }}</span>
+          {% if current_variant.compare_at_price > current_variant.price %}
+            {%- assign saving = current_variant.compare_at_price | minus: current_variant.price | times: 100 | divided_by: current_variant.compare_at_price | floor -%}
+            <span class="pdp__price-badge" id="pdpBadge">Save {{ saving }}%</span>
+          {% endif %}
+        </div>
+
+        <form method="post" action="{{ routes.cart_add_url }}" class="pdp__form" id="pdpForm">
+          {% if product.has_only_default_variant %}
+            <input type="hidden" name="id" value="{{ current_variant.id }}">
+          {% else %}
+            <label for="pdpVariant">Format</label>
+            <select name="id" id="pdpVariant" class="pdp__select">
+              {% for v in product.variants %}
+                <option value="{{ v.id }}"
+                        data-price="{{ v.price | money }}"
+                        data-compare="{% if v.compare_at_price > v.price %}{{ v.compare_at_price | money }}{% endif %}"
+                        data-available="{{ v.available }}"
+                        {% if v.id == current_variant.id %}selected{% endif %}
+                        {% unless v.available %}disabled{% endunless %}>
+                  {{ v.title | escape }}{% unless v.available %} (sold out){% endunless %}
+                </option>
+              {% endfor %}
+            </select>
+          {% endif %}
+          <input type="hidden" name="quantity" value="1">
+
+          <div class="pdp__buttons">
+            <button type="submit" class="pdp__btn pdp__btn--atc" id="pdpAtc"{% unless current_variant.available %} disabled{% endunless %}>
+              {% if current_variant.available %}Add to Cart{% else %}Sold Out{% endif %}
+            </button>
+            {% if current_variant.available %}
+              <button type="button" class="pdp__btn pdp__btn--buy" id="pdpBuy">Buy Now</button>
+            {% endif %}
+          </div>
+        </form>
+
+        {% unless current_variant.requires_shipping %}
+          <p class="pdp__digital">Digital download, delivered by email right after purchase.</p>
+        {% endunless %}
+
+        <div class="pdp__bundle">
+          <p><strong>Build your library:</strong> pick any 8 books for $29.</p>
+          <a href="/pages/build-a-bundle">Build a bundle</a>
+        </div>
+
+        {% if product.description != blank %}
+          <div class="pdp__desc rte">{{ product.description }}</div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  {%- assign related_count = 0 -%}
+  {%- capture related_cards -%}
+    {%- for p in related_collection.products limit: 9 -%}
+      {%- if p.id != product.id and related_count < 8 -%}
+        {%- assign related_count = related_count | plus: 1 -%}
+        {%- render 'book-card', product: p -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {% if related_count > 0 %}
+    <section class="pdp-related">
+      <p class="section-label">You may also like</p>
+      <div class="product-grid">{{ related_cards }}</div>
+    </section>
+  {% endif %}
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": {{ product.title | json }},
+  "url": {{ request.origin | append: product.url | json }},
+  {% if product.featured_image %}"image": [{{ product.featured_image | image_url: width: 1200 | prepend: 'https:' | json }}],{% endif %}
+  "description": {{ product.description | strip_html | strip_newlines | truncate: 500 | json }},
+  {% if product.vendor != blank %}"brand": { "@type": "Brand", "name": {{ product.vendor | json }} },{% endif %}
+  "offers": [
+    {%- for v in product.variants -%}
+    {
+      "@type": "Offer",
+      "price": {{ v.price | divided_by: 100.0 | json }},
+      "priceCurrency": {{ cart.currency.iso_code | json }},
+      "availability": "https://schema.org/{% if v.available %}InStock{% else %}OutOfStock{% endif %}",
+      "url": {{ request.origin | append: v.url | json }}
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+}
+</script>
+
+<script>
+(function () {
+  var form   = document.getElementById('pdpForm');
+  var select = document.getElementById('pdpVariant');
+  var atc    = document.getElementById('pdpAtc');
+  var buy    = document.getElementById('pdpBuy');
+  var title  = {{ product.title | json }};
+  var img    = {{ product.featured_image | image_url: width: 200 | json }};
+
+  function variantId() { return form.querySelector('[name="id"]').value; }
+
+  // Image thumbnails
+  var mainImg = document.getElementById('pdpMainImg');
+  document.querySelectorAll('.pdp__thumb').forEach(function (t) {
+    t.addEventListener('click', function () {
+      if (mainImg) mainImg.src = t.getAttribute('data-src');
+      document.querySelectorAll('.pdp__thumb').forEach(function (x) { x.classList.remove('is-active'); });
+      t.classList.add('is-active');
+    });
+  });
+
+  // Variant change: update price and button state
+  if (select) {
+    select.addEventListener('change', function () {
+      var o = select.options[select.selectedIndex];
+      document.getElementById('pdpPrice').textContent = o.dataset.price;
+      var cmp = document.getElementById('pdpCompare');
+      var badge = document.getElementById('pdpBadge');
+      if (o.dataset.compare) { cmp.textContent = o.dataset.compare; cmp.hidden = false; }
+      else { cmp.hidden = true; }
+      if (badge) badge.hidden = !o.dataset.compare;
+      var ok = o.dataset.available === 'true';
+      atc.disabled = !ok;
+      atc.textContent = ok ? 'Add to Cart' : 'Sold Out';
+      if (buy) buy.disabled = !ok;
+    });
+  }
+
+  function addToCart() {
+    return fetch('/cart/add.js', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ items: [{ id: parseInt(variantId(), 10), quantity: 1 }] })
+    }).then(function (r) {
+      if (!r.ok) throw new Error('add failed');
+      return r.json();
+    });
+  }
+
+  // Add to Cart: AJAX into the drawer; falls back to the normal form post
+  form.addEventListener('submit', function (e) {
+    if (!window.fetch || !window.HPCart) return;
+    e.preventDefault();
+    atc.disabled = true;
+    atc.textContent = 'Adding…';
+    addToCart()
+      .then(function () {
+        atc.textContent = '✓ Added';
+        HPCart.open();
+        setTimeout(function () { atc.disabled = false; atc.textContent = 'Add to Cart'; }, 1800);
+      })
+      .catch(function () { form.submit(); });
+  });
+
+  // Buy Now: add this book and go straight to checkout
+  if (buy) {
+    buy.addEventListener('click', function () {
+      buy.disabled = true;
+      buy.textContent = 'Loading…';
+      addToCart()
+        .then(function () { window.location.href = '/checkout'; })
+        .catch(function () { window.location.href = '/cart'; });
+    });
+  }
+
+  // Show this book in the shared sticky bar
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.HPCart && HPCart._updateStickyBar && document.getElementById('stickyTitle')) {
+      var o = select ? select.options[select.selectedIndex] : null;
+      HPCart._updateStickyBar(title, o ? o.dataset.price : document.getElementById('pdpPrice').textContent, img, variantId());
+    }
+  });
+})();
+</script>
