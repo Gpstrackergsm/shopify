@@ -15,56 +15,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>{{ page_title | escape }}</title>
-    {%- comment -%} Search and social-sharing tags (description, canonical, Open Graph, Twitter, home-page WebSite data). Keep in step with layout/theme.liquid. {%- endcomment -%}
-    {%- assign fallback_description = 'Psychology, therapy and self-help books for clinicians and readers. Pick any 8 books for $29, delivered instantly by email.' -%}
-    {%- assign meta_description = page_description | default: shop.description | default: fallback_description | strip_html | strip_newlines | truncate: 300 -%}
-    {%- assign og_type = 'website' -%}
-    {%- assign og_image = nil -%}
-    {%- if template.name == 'product' and product -%}
-      {%- assign og_type = 'product' -%}
-      {%- assign og_image = product.featured_image -%}
-    {%- elsif template.name == 'collection' and collection.image -%}
-      {%- assign og_image = collection.image -%}
-    {%- elsif template.name == 'article' and article.image -%}
-      {%- assign og_type = 'article' -%}
-      {%- assign og_image = article.image -%}
-    {%- endif -%}
+    {%- assign meta_description = page_description | default: shop.description | default: 'Psychology, therapy and self-help books for clinicians and readers. Pick any 8 books for $29, delivered instantly by email.' | strip_html | strip_newlines | truncate: 300 -%}
     <meta name="description" content="{{ meta_description | escape }}">
     <link rel="canonical" href="{{ canonical_url }}">
-    <meta property="og:site_name" content="{{ shop.name | escape }}">
-    <meta property="og:url" content="{{ canonical_url }}">
-    <meta property="og:title" content="{{ page_title | escape }}">
-    <meta property="og:type" content="{{ og_type }}">
-    <meta property="og:description" content="{{ meta_description | escape }}">
-    {%- if og_image %}
-    <meta property="og:image" content="https:{{ og_image | image_url: width: 1200 }}">
-    <meta property="og:image:secure_url" content="https:{{ og_image | image_url: width: 1200 }}">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="{{ 1200 | divided_by: og_image.aspect_ratio | round }}">
-    <meta property="og:image:alt" content="{{ og_image.alt | default: page_title | escape }}">
-    {%- endif %}
-    {%- if og_type == 'product' %}
-    <meta property="og:price:amount" content="{{ product.price | money_without_currency | strip_html }}">
-    <meta property="og:price:currency" content="{{ cart.currency.iso_code }}">
-    {%- endif %}
-    <meta name="twitter:card" content="{% if og_image %}summary_large_image{% else %}summary{% endif %}">
-    <meta name="twitter:title" content="{{ page_title | escape }}">
-    <meta name="twitter:description" content="{{ meta_description | escape }}">
-    {%- if template.name == 'index' %}
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": {{ shop.name | json }},
-      "url": {{ request.origin | append: routes.root_url | json }},
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": {{ request.origin | append: routes.search_url | append: '?type=product&q={search_term_string}' | json }},
-        "query-input": "required name=search_term_string"
-      }
-    }
-    </script>
-    {%- endif %}
     <link rel="icon" href="{{ 'favicon.svg' | asset_url }}" type="image/svg+xml">
     {{ content_for_header }}
     {% render 'facebook-pixel-fix' %}
