@@ -15,7 +15,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>{{ page_title | escape }}</title>
-    {% render 'seo-meta' %}
+    {% if page_description != blank %}
+      <meta name="description" content="{{ page_description | escape }}">
+    {% endif %}
+    <link rel="canonical" href="{{ canonical_url }}">
     <link rel="icon" href="{{ 'favicon.svg' | asset_url }}" type="image/svg+xml">
     {{ content_for_header }}
     {% render 'facebook-pixel-fix' %}
