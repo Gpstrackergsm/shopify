@@ -56,6 +56,15 @@
     gap: 6px;
   }
   .hero-offer-pill em { color: #fff; font-style: normal; }
+  .topic-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 22px auto 0; max-width: 760px; padding: 0; list-style: none; }
+  .topic-chips a { display: inline-block; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(250, 246, 239, 0.28); color: rgba(250, 246, 239, 0.9); text-decoration: none; font-size: 0.86rem; font-weight: 600; }
+  .topic-chips a:hover, .topic-chips a[aria-current] { background: var(--psy-accent); border-color: var(--psy-accent); color: var(--psy-ink); }
+  .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; }
+  .hero-cta a { padding: 14px 26px; border-radius: 999px; font-weight: 800; text-decoration: none; font-size: 1rem; }
+  .hero-cta__primary { background: var(--psy-accent); color: var(--psy-ink); }
+  .hero-cta__primary:hover { background: var(--psy-accent-hi); color: var(--psy-ink); }
+  .hero-cta__ghost { border: 1.5px solid rgba(250, 246, 239, 0.45); color: #fff; }
+  .hero-cta__ghost:hover { background: rgba(250, 246, 239, 0.1); color: #fff; }
 
   /* ── Grid ── */
   .shop-container {
@@ -82,7 +91,17 @@
   }
   @media (max-width: 1200px) { .product-grid { grid-template-columns: repeat(3, 1fr); } }
   @media (max-width: 900px)  { .product-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 540px)  { .product-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 540px)  {
+    .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .shop-container { padding: 32px 14px 120px; }
+    .book-card { border-radius: 12px; }
+    .book-card__body { padding: 12px 12px 12px; }
+    .book-card__title { font-size: 0.84rem; margin-bottom: 6px; }
+    .book-card__price { font-size: 0.98rem; margin-bottom: 10px; }
+    .btn-atc { padding: 10px 8px; font-size: 0.8rem; gap: 6px; }
+    .btn-atc svg { width: 14px; height: 14px; }
+    .book-card__desc-overlay { display: none; }
+  }
 
   /* ── Card ── */
   .book-card {
@@ -121,11 +140,11 @@
   /* Adjust cover fit on mobile so it doesn't get clipped */
   @media (max-width: 540px) {
     .book-card__img-wrap {
-      padding-top: 125%; /* Slightly shorter ratio */
+      padding-top: 140%;
     }
     .book-card__img-wrap img {
-      object-fit: contain; /* Prevents edges from getting cut off */
-      padding: 12px;
+      object-fit: contain;
+      padding: 8px;
     }
   }
   
@@ -356,6 +375,7 @@
     box-shadow: 0 -8px 32px rgba(22, 48, 45,0.3);
     transition: transform 0.4s cubic-bezier(0.19,1,0.22,1);
   }
+  .sticky-atc-bar.is-empty { transform: translateY(110%); visibility: hidden; }
   .sticky-atc-bar__left { display: flex; align-items: center; gap: 12px; min-width: 0; }
   .sticky-atc-bar__left img { width: 44px; height: 60px; object-fit: cover; border-radius: 6px; flex-shrink: 0; }
   .sticky-atc-bar__info { min-width: 0; }
@@ -443,7 +463,7 @@
 <div class="hp-toast" id="hpToast">✓ Added to cart!</div>
 
 <!-- ── Sticky Bar ── -->
-<div class="sticky-atc-bar" id="stickyAtcBar">
+<div class="sticky-atc-bar{% if cart.item_count == 0 %} is-empty{% endif %}" id="stickyAtcBar">
   <div class="sticky-atc-bar__left">
     <img src="" alt="" id="stickyImg" style="display:none;">
     <div class="sticky-atc-bar__info">
@@ -515,6 +535,8 @@
       /* Update count badges */
       badgeEl.textContent = count;
       bubbleEl.textContent = count;
+      HPCart._count = count;
+      HPCart._syncBar();
 
       /* Update all theme cart counts */
       document.querySelectorAll('[data-cart-count], .cart-count, .cart__count, .cart-item-count').forEach(function(el){
@@ -690,6 +712,13 @@
       if (img) { sImg.src = img; sImg.style.display = ''; }
       document.getElementById('stickyAtcBtn').style.display = '';
       HPCart._lastVariantId = variantId;
+      HPCart._syncBar();
+    },
+
+    /* Hide the bottom bar while it has nothing to show */
+    _syncBar: function() {
+      var bar = document.getElementById('stickyAtcBar');
+      if (bar) bar.classList.toggle('is-empty', !HPCart._count && !HPCart._lastVariantId);
     }
   };
 

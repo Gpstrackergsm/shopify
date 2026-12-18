@@ -1,0 +1,14 @@
+{% comment %}
+  Popular-topic links to product search. Used on the home and search pages.
+  Each entry is "search term|label"; topics were chosen because they return books.
+  Optional: current (the active search term).
+{% endcomment %}
+{%- assign topics = 'trauma|Trauma,anxiety|Anxiety,internal family systems|IFS,mindfulness|Mindfulness,attachment|Attachment,depression|Depression,CBT|CBT,DBT|DBT,anger|Anger,somatic|Somatic' | split: ',' -%}
+{%- assign current_term = current | downcase -%}
+<ul class="topic-chips" aria-label="Popular topics">
+  {%- for t in topics -%}
+    {%- assign parts = t | split: '|' -%}
+    {%- assign term = parts.first | downcase -%}
+    <li><a href="{{ routes.search_url }}?q={{ parts.first | url_encode }}&amp;type=product"{% if current_term == term %} aria-current="true"{% endif %}>{{ parts.last }}</a></li>
+  {%- endfor -%}
+</ul>
